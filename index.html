@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camina TP | Inicio</title>
+    <meta name="description" content="Conversa con Sami, el asistente de Camina TP, y descubre qué especialidad técnica calza contigo." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --panel-soft: rgba(255, 255, 255, 0.03);
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+        --msg-bot-bg: rgba(17, 27, 22, 0.94);
+        --msg-user-bg: rgba(6, 79, 51, 0.94);
+        --msg-user-border: rgba(46, 227, 137, 0.3);
+        --chip-bg: rgba(6, 22, 14, 0.66);
+        --chat-bg-color: #030f08;
+        --chat-overlay: rgba(2, 10, 6, 0.7);
+        --msg-user-text: #f3fff8;
+      }
+
+      .lp-chat[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --panel-soft: rgba(6, 31, 19, 0.03);
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+        --msg-bot-bg: #eef4f0;
+        --msg-user-bg: #d7f0e1;
+        --msg-user-border: rgba(13, 140, 75, 0.35);
+        --chip-bg: #ffffff;
+        --chat-bg-color: #ffffff;
+        --chat-overlay: rgba(255, 255, 255, 0.92);
+        --msg-user-text: #06381f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 40;
+        left: 18px;
+        top: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        text-decoration: none;
+        transform: translateY(-160%);
+        transition: transform 160ms ease;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .lp-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .lp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .lp-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 24px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .lp-admin-link {
+        display: block;
+        margin: 26px auto 0;
+        width: fit-content;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-decoration: none;
+        opacity: 0.7;
+        transition: opacity 150ms ease, color 150ms ease;
+      }
+
+      .lp-admin-link:hover {
+        opacity: 1;
+        color: var(--text);
+      }
+
+      .lp-app-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        background: transparent;
+        padding: 4px;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .lp-app-icon-tile {
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+        border-radius: 30px;
+        font-size: 3.1rem;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+      }
+
+      .lp-app-icon:hover .lp-app-icon-tile,
+      .lp-app-icon:focus-visible .lp-app-icon-tile {
+        transform: translateY(-4px) scale(1.06);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.44);
+      }
+
+      .lp-app-icon:active .lp-app-icon-tile {
+        transform: scale(0.92);
+        transition-duration: 100ms;
+      }
+
+      .lp-app-icon-tile--especialidades {
+        background: linear-gradient(160deg, #3fe89a, #0d8c4b);
+      }
+
+      .lp-app-icon-tile--orientacion {
+        background: linear-gradient(160deg, #3fd0c9, #0f7a76);
+      }
+
+      .lp-app-icon-tile--quienes {
+        background: linear-gradient(160deg, #f4cf5c, #c99a1f);
+      }
+
+      .lp-app-icon-tile--acceso {
+        background: linear-gradient(160deg, #7d97ff, #3d54c9);
+      }
+
+      .lp-app-icon-label {
+        color: var(--text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.25;
+      }
+
+      .lp-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 96px);
+        padding: 24px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .lp-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        width: min(420px, 100%);
+        margin: 0 auto;
+      }
+
+      .lp-sami-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+      }
+
+      .lp-sami-image {
+        width: min(220px, 60%);
+        height: auto;
+        object-fit: contain;
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 260ms ease, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lp-sami-image.is-fading {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      .lp-sami-caption {
+        margin: 0;
+        color: var(--green);
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .lp-chat {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 480px;
+        height: min(640px, 78vh);
+        margin: 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(var(--chat-overlay), var(--chat-overlay)), url("assets/wp.png");
+        background-color: var(--chat-bg-color);
+        background-repeat: repeat;
+        background-size: auto, 260px;
+        padding: 16px 20px 20px;
+      }
+
+      .lp-chat-header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .lp-chat-title {
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 800;
+      }
+
+      .lp-chat-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .lp-chat-heading-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+
+      .lp-ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 0.58rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .lp-chat-subtitle {
+        color: var(--muted);
+        font-size: 0.64rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .lp-msg-typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .lp-msg-typing span {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: typingDot 1.1s infinite ease-in-out;
+      }
+
+      .lp-msg-typing span:nth-child(2) { animation-delay: 0.15s; }
+      .lp-msg-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+      @keyframes typingDot {
+        0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+        40% { opacity: 1; transform: translateY(-2px); }
+      }
+
+      .lp-ai-note {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.66rem;
+        line-height: 1.3;
+        text-align: center;
+      }
+
+      .lp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--chip-bg);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lp-theme-toggle:hover,
+      .lp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .lp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .lp-chat-log {
+        flex: 1;
+        min-height: 160px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+        padding: 2px 4px 8px 0;
+      }
+
+      @keyframes msgBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.7) translateY(10px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .lp-msg {
+        max-width: 84%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 0.94rem;
+        line-height: 1.42;
+        animation: msgBounceIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .lp-msg-bot {
+        align-self: flex-start;
+        background: var(--msg-bot-bg);
+        border: 1px solid var(--line);
+        border-bottom-left-radius: 4px;
+        color: var(--text);
+        transform-origin: bottom left;
+      }
+
+      .lp-msg-user {
+        align-self: flex-end;
+        background: var(--msg-user-bg);
+        border: 1px solid var(--msg-user-border);
+        border-bottom-right-radius: 4px;
+        color: var(--msg-user-text);
+        transform-origin: bottom right;
+      }
+
+      .lp-msg-video {
+        max-width: 92%;
+        padding: 10px;
+      }
+
+      .lp-yt-card + .lp-yt-card {
+        margin-top: 12px;
+      }
+
+      .lp-yt-thumb {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #142e21, #0a1a13);
+        display: grid;
+        place-items: center;
+      }
+
+      .lp-yt-play {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #ffffff;
+        font-size: 1.1rem;
+      }
+
+      .lp-yt-duration {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #ffffff;
+        font-size: 0.64rem;
+        font-weight: 700;
+      }
+
+      .lp-yt-meta {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .lp-yt-avatar {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.66rem;
+      }
+
+      .lp-yt-title {
+        margin: 0 0 2px;
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .lp-yt-channel {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+
+      .lp-chat-chips {
+        flex-shrink: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 118px;
+        overflow-y: auto;
+        margin-top: 12px;
+      }
+
+      @keyframes chipBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.6) translateY(6px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .lp-chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--chip-bg);
+        color: var(--muted);
+        padding: 7px 12px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        animation: chipBounceIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        transition: color 150ms ease, border-color 150ms ease, background 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lp-chip:nth-child(1) {
+        animation-delay: 0ms;
+      }
+
+      .lp-chip:nth-child(2) {
+        animation-delay: 40ms;
+      }
+
+      .lp-chip:nth-child(3) {
+        animation-delay: 80ms;
+      }
+
+      .lp-chip:nth-child(4) {
+        animation-delay: 120ms;
+      }
+
+      .lp-chip:nth-child(5) {
+        animation-delay: 160ms;
+      }
+
+      .lp-chip:nth-child(6) {
+        animation-delay: 200ms;
+      }
+
+      .lp-chip:hover,
+      .lp-chip:focus-visible {
+        color: var(--text);
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: translateY(-2px);
+      }
+
+      .lp-chip:active {
+        transform: scale(0.94);
+      }
+
+      .lp-chat-input {
+        flex-shrink: 0;
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .lp-chat-input input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        padding: 10px 16px;
+        font: inherit;
+      }
+
+      .lp-chat-input input::placeholder {
+        color: var(--muted);
+      }
+
+      .lp-chat-input button {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lp-chat-input button:hover {
+        transform: scale(1.08);
+      }
+
+      .lp-chat-input button:active {
+        transform: scale(0.86);
+      }
+
+      .lp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .lp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+
+      @keyframes modalBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.78) translateY(18px);
+        }
+
+        60% {
+          opacity: 1;
+          transform: scale(1.03) translateY(-2px);
+        }
+
+        100% {
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      @keyframes backdropFadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      dialog.lp-modal {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        color: var(--text);
+        max-width: 560px;
+        width: 90vw;
+        padding: 0;
+      }
+
+      dialog.lp-modal[open] {
+        animation: modalBounceIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      dialog.lp-modal::backdrop {
+        background: rgba(4, 20, 12, 0.66);
+        backdrop-filter: blur(6px);
+        animation: backdropFadeIn 220ms ease;
+      }
+
+      .lp-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .lp-modal-header h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+
+      .lp-modal-close {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), color 150ms ease;
+      }
+
+      .lp-modal-close:hover {
+        color: var(--text);
+        transform: rotate(90deg) scale(1.1);
+      }
+
+      .lp-modal-close:active {
+        transform: scale(0.85);
+      }
+
+      .lp-modal-body {
+        padding: 22px 24px 26px;
+        max-height: 60vh;
+        overflow-y: auto;
+        color: var(--muted);
+      }
+
+      .lp-modal-body p {
+        margin: 0 0 14px;
+      }
+
+      .lp-modal-body ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+      }
+
+      .lp-modal-body li {
+        margin-bottom: 8px;
+      }
+
+      .lp-modal-body strong {
+        color: var(--text);
+      }
+
+      .lp-modal-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        padding: 13px 20px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lp-modal-link:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .lp-modal-link:active {
+        transform: scale(0.96);
+      }
+
+      .lp-modal-qr {
+        display: block;
+        width: 140px;
+        margin: 4px 0 14px;
+        border-radius: 8px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#chat">Ir al chat con Sami</a>
+
+    <header class="lp-header">
+      <a class="lp-brand" href="index.html">Camina TP</a>
+    </header>
+
+    <main class="lp-main">
+      <div class="lp-hero">
+        <div class="lp-sami-stage">
+          <img class="lp-sami-image" src="assets/sami-hero.png" alt="Sami, asistente de Camina TP" width="1122" height="1402" />
+          <p class="lp-sami-caption" id="samiCaption">¡Hola soy Sami! ¿Conversemos sobre tu futuro?</p>
+        </div>
+
+        <section class="lp-chat" id="chat" aria-label="Chat con Sami">
+          <div class="lp-chat-header">
+            <div class="lp-chat-heading">
+              <div class="lp-chat-heading-row">
+                <span class="lp-chat-title">Sami</span>
+                <span class="lp-ai-badge" id="aiBadge">IA</span>
+              </div>
+              <span class="lp-chat-subtitle" id="aiSubtitle">Orientadora con IA · respuestas acotadas al liceo</span>
+            </div>
+            <button type="button" id="themeToggle" class="lp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+          </div>
+          <div class="lp-chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="lp-chat-chips" id="chatChips"></div>
+          <form class="lp-chat-input" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Escribe tu pregunta a Sami..." aria-label="Escribe tu pregunta a Sami" autocomplete="off" />
+            <button type="submit" aria-label="Enviar mensaje">→</button>
+          </form>
+        </section>
+
+        <nav class="lp-nav" aria-label="Secciones de Camina TP">
+          <button type="button" class="lp-app-icon" data-modal="especialidades">
+            <span class="lp-app-icon-tile lp-app-icon-tile--especialidades" aria-hidden="true">🛠️</span>
+            <span class="lp-app-icon-label">Especialidades</span>
+          </button>
+          <button type="button" class="lp-app-icon" data-modal="orientacion">
+            <span class="lp-app-icon-tile lp-app-icon-tile--orientacion" aria-hidden="true">🧭</span>
+            <span class="lp-app-icon-label">Orientación</span>
+          </button>
+          <button type="button" class="lp-app-icon" data-modal="quienes">
+            <span class="lp-app-icon-tile lp-app-icon-tile--quienes" aria-hidden="true">🐾</span>
+            <span class="lp-app-icon-label">Quiénes somos</span>
+          </button>
+          <button type="button" class="lp-app-icon" data-modal="acceso">
+            <span class="lp-app-icon-tile lp-app-icon-tile--acceso" aria-hidden="true">📲</span>
+            <span class="lp-app-icon-label">Acceso</span>
+          </button>
+        </nav>
+
+        <a class="lp-admin-link" href="admin.html">🔒 Admin</a>
+      </div>
+    </main>
+
+    <footer class="lp-footer">
+      <p class="lp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+      <p class="lp-ai-note">Extensión con IA para la ES3: Diego Rojas y Cristofer Román · Sami se apoya en Gemini con respuestas acotadas al liceo.</p>
+    </footer>
+
+    <dialog class="lp-modal" id="modal-especialidades">
+      <div class="lp-modal-header">
+        <h2>Especialidades</h2>
+        <button type="button" class="lp-modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="lp-modal-body">
+        <ul>
+          <li><strong>Mecánica Automotriz</strong> diagnóstico, reparación y mantención de vehículos.</li>
+          <li><strong>Refrigeración y Climatización</strong> instalación y mantención de sistemas de frío y clima.</li>
+          <li><strong>Dibujo Técnico</strong> planos y proyectos que orientan construcciones reales.</li>
+          <li><strong>Administración con mención en Logística</strong> organización de procesos, recursos y personas.</li>
+          <li><strong>Gráfica</strong> comunicación de ideas a través de diseño visual.</li>
+        </ul>
+        <a class="lp-modal-link" href="especialidades.html">Ver especialidades completas →</a>
+      </div>
+    </dialog>
+
+    <dialog class="lp-modal" id="modal-orientacion">
+      <div class="lp-modal-header">
+        <h2>Orientación</h2>
+        <button type="button" class="lp-modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="lp-modal-body">
+        <p>Explora tus intereses respondiendo preguntas sobre qué te genera curiosidad, cómo prefieres aprender y qué problemas te motivan a resolver. Sami usa tus respuestas para acercarte a las especialidades que más podrían conectar contigo.</p>
+        <a class="lp-modal-link" href="orientacion.html">Ir a la brújula de orientación →</a>
+      </div>
+    </dialog>
+
+    <dialog class="lp-modal" id="modal-quienes">
+      <div class="lp-modal-header">
+        <h2>Quiénes somos</h2>
+        <button type="button" class="lp-modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="lp-modal-body">
+        <p>Camina TP fue creado por Dafne y Robert, estudiantes de 4.º Medio del Liceo Politécnico Los Arenales, para acercar la orientación técnico-profesional a quienes necesitan conocer sus opciones y decidir con información clara.</p>
+        <p>Sami, la chinchilla guía del proyecto, acompaña ese proceso sin decidir por el estudiante: la decisión siempre queda en sus manos.</p>
+        <a class="lp-modal-link" href="quienes-somos.html">Conocer el proyecto completo →</a>
+      </div>
+    </dialog>
+
+    <dialog class="lp-modal" id="modal-acceso">
+      <div class="lp-modal-header">
+        <h2>Acceso</h2>
+        <button type="button" class="lp-modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="lp-modal-body">
+        <p>Camina TP continúa en desarrollo. Síguenos en Instagram para conocer cada nuevo avance del proyecto.</p>
+        <img class="lp-modal-qr" src="assets/camina.tp_qr.png" alt="Código QR del Instagram de Camina TP" width="140" height="140" />
+        <a class="lp-modal-link" href="https://www.instagram.com/camina.tp/" target="_blank" rel="noopener noreferrer">Abrir @camina.tp en Instagram →</a>
+      </div>
+    </dialog>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const chatEl = document.getElementById("chat");
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          chatEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar el chat a modo oscuro");
+        } else {
+          chatEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar el chat a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-chat-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = chatEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-chat-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const specialties = {
+        mecanica: {
+          name: "Mecánica Automotriz",
+          desc: "Aprenderás a diagnosticar, reparar y mantener vehículos, combinando trabajo manual con razonamiento técnico.",
+          image: "assets/sami-mecanica.png",
+        },
+        refrigeracion: {
+          name: "Refrigeración y Climatización",
+          desc: "Instalación y mantención de sistemas de frío y clima, uniendo práctica técnica con cuidado del detalle.",
+          image: "assets/sami-refrigeracion.png",
+        },
+        dibujo: {
+          name: "Dibujo Técnico",
+          desc: "Transformas ideas en planos y proyectos que orientan construcciones y diseños reales.",
+          image: "assets/sami-dibujo.png",
+        },
+        administracion: {
+          name: "Administración y Logística",
+          desc: "Organizas procesos, recursos y personas para que los objetivos de una organización se cumplan.",
+          image: "assets/sami-administracion.png",
+        },
+        grafica: {
+          name: "Gráfica",
+          desc: "Comunicas ideas a través de imágenes, diseño y piezas visuales que llegan a otras personas.",
+          image: "assets/sami-grafica.png",
+        },
+      };
+
+      const salaryInfo = {
+        mecanica: "$926.955 mediana al primer año de egreso (nivel técnico superior). Empleabilidad: 70% al primer año, 72% al segundo. En Antofagasta, mecánicos ligados a minería alcanzan hasta $1.500.000 líquidos.",
+        refrigeracion: "$700.000 a $1.200.000 al mes según experiencia y empleador. Antofagasta, al ser región minera, tiende a pagar sobre el promedio nacional en oficios técnicos afines.",
+        dibujo: "$741.000 al mes al egreso del nivel técnico superior. Empleabilidad: 66,5% al segundo año.",
+        administracion: "$906.000 mediana al primer año de egreso, subiendo a $900.000-$1.000.000 hacia el cuarto año. Empleabilidad: 75,6% al segundo año.",
+        grafica: "$500.000 a $800.000 al mes recién egresado, subiendo hasta $1.227.223 al quinto año. Empleabilidad: 56,2%, la más baja de las cinco especialidades.",
+      };
+
+      const continuityInfo = {
+        mecanica: "INACAP Antofagasta: Técnico en Mecánica y Electromovilidad Automotriz, con continuidad directa a Ingeniería en Mecánica y Electromovilidad Automotriz en la misma sede.",
+        refrigeracion: "No hay continuidad directa confirmada en Antofagasta con ese nombre exacto. Alternativa confirmada en la misma sede: Técnico en Mantenimiento Industrial (INACAP), con proyección a Ingeniería en Energía.",
+        dibujo: "AIEP Antofagasta: Técnico en Dibujo de Arquitectura y Obras Civiles, continuidad directa confirmada. También hay Construcción Civil e Ingeniería en Construcción, y Arquitectura en la Universidad Católica del Norte (UCN).",
+        administracion: "INACAP Antofagasta: Técnico en Logística, con continuidad directa a Ingeniería en Logística o Ingeniería en Administración de Empresas en la misma sede.",
+        grafica: "AIEP Antofagasta: Diseño Gráfico, en versión técnica y profesional, se dicta directamente en esa sede. INACAP también ofrece Diseño Digital y Web a nivel nacional, aunque no confirmado en Antofagasta.",
+      };
+
+      const idleImages = ["assets/sami-hero.png", "assets/sami-guides.png", "assets/sami-guides-left.png", "assets/sami-ods.png"];
+      let idleIndex = 0;
+      let idleTimer = null;
+
+      const samiImage = document.querySelector(".lp-sami-image");
+      const samiCaption = document.getElementById("samiCaption");
+
+      function fadeSamiTo(src, caption) {
+        samiImage.classList.add("is-fading");
+        window.setTimeout(() => {
+          samiImage.src = src;
+          samiCaption.textContent = caption;
+          samiImage.classList.remove("is-fading");
+        }, 260);
+      }
+
+      function startIdleRotation() {
+        stopIdleRotation();
+        idleTimer = window.setInterval(() => {
+          idleIndex = (idleIndex + 1) % idleImages.length;
+          fadeSamiTo(idleImages[idleIndex], "¡Hola soy Sami! ¿Conversemos sobre tu futuro?");
+        }, 4500);
+      }
+
+      function stopIdleRotation() {
+        if (idleTimer) window.clearInterval(idleTimer);
+        idleTimer = null;
+      }
+
+      function showSpecialtyImage(key) {
+        stopIdleRotation();
+        const specialty = specialties[key];
+        samiImage.onerror = () => {
+          samiImage.onerror = null;
+          samiImage.src = idleImages[0];
+        };
+        fadeSamiTo(specialty.image, specialty.name);
+      }
+
+      startIdleRotation();
+
+      const chatLog = document.getElementById("chatLog");
+      const chatChips = document.getElementById("chatChips");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
+
+      function scrollChatToBottom() {
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function addMessage(role, text) {
+        const bubble = document.createElement("p");
+        bubble.className = role === "bot" ? "lp-msg lp-msg-bot" : "lp-msg lp-msg-user";
+        bubble.textContent = text;
+        chatLog.appendChild(bubble);
+        scrollChatToBottom();
+        window.requestAnimationFrame(scrollChatToBottom);
+        window.setTimeout(scrollChatToBottom, 120);
+      }
+
+      // Historial de la conversación con el modelo (solo mensajes libres).
+      const aiHistory = [];
+      const aiBadge = document.getElementById("aiBadge");
+      const aiSubtitle = document.getElementById("aiSubtitle");
+
+      function addTypingMessage() {
+        const bubble = document.createElement("p");
+        bubble.className = "lp-msg lp-msg-bot";
+        bubble.innerHTML = '<span class="lp-msg-typing">Sami está pensando <span></span><span></span><span></span></span>';
+        chatLog.appendChild(bubble);
+        scrollChatToBottom();
+        return bubble;
+      }
+
+      async function askAI(message) {
+        const typing = addTypingMessage();
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message, history: aiHistory.slice(-8) }),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          typing.remove();
+          if (data && data.reply) {
+            addMessage("bot", data.reply);
+            aiHistory.push({ role: "user", content: message });
+            aiHistory.push({ role: "assistant", content: data.reply });
+            if (aiHistory.length > 12) aiHistory.splice(0, aiHistory.length - 12);
+            if (data.source === "gemini") {
+              aiBadge.textContent = "IA activa";
+              aiSubtitle.textContent = `Gemini · ${data.model || "modelo configurado"}`;
+            }
+          } else {
+            addMessage("bot", "Puedo ayudarte con las especialidades técnicas. Prueba con los botones de abajo o pregúntame por una especialidad.");
+            renderChips(nodes.start.chips);
+          }
+        } catch (error) {
+          typing.remove();
+          addMessage("bot", "No pude conectar con el modelo en este momento. Puedo ayudarte con las especialidades técnicas. Prueba con los botones de abajo o pregúntame por una especialidad.");
+          renderChips(nodes.start.chips);
+        }
+      }
+
+      async function checkAIStatus() {
+        try {
+          const response = await fetch("/api/health");
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          if (data.ai_enabled) {
+            aiBadge.textContent = "IA activa";
+            aiSubtitle.textContent = `Gemini · ${data.model || "modelo configurado"}`;
+          } else {
+            aiBadge.textContent = "Modo guía";
+            aiSubtitle.textContent = "Sin clave de IA · guía conversacional";
+          }
+        } catch (error) {
+          aiBadge.textContent = "Modo guía";
+          aiSubtitle.textContent = "Servidor local no disponible";
+        }
+      }
+
+      checkAIStatus();
+
+      function videoCardHtml(title) {
+        return `
+          <div class="lp-yt-card">
+            <div class="lp-yt-thumb">
+              <span class="lp-yt-play">▶</span>
+              <span class="lp-yt-duration">Próximamente</span>
+            </div>
+            <div class="lp-yt-meta">
+              <span class="lp-yt-avatar">CT</span>
+              <div>
+                <p class="lp-yt-title">${title}</p>
+                <p class="lp-yt-channel">Camina TP</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function addVideoMessage(titles) {
+        const bubble = document.createElement("div");
+        bubble.className = "lp-msg lp-msg-bot lp-msg-video";
+        bubble.innerHTML = titles.map(videoCardHtml).join("");
+        chatLog.appendChild(bubble);
+        scrollChatToBottom();
+        window.requestAnimationFrame(scrollChatToBottom);
+        window.setTimeout(scrollChatToBottom, 120);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scrollChatToBottom);
+      }
+
+      function renderChips(chips) {
+        chatChips.innerHTML = "";
+        chips.forEach((chip) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "lp-chip";
+          button.textContent = chip.label;
+          button.addEventListener("click", () => {
+            if (chip.href) {
+              window.location.href = chip.href;
+              return;
+            }
+            addMessage("user", chip.label);
+            chatChips.innerHTML = "";
+            window.setTimeout(() => goTo(chip.next), 380);
+          });
+          chatChips.appendChild(button);
+        });
+      }
+
+      function specialtyNode(key) {
+        const specialty = specialties[key];
+        return {
+          bot: `${specialty.name}: ${specialty.desc} También puedes revisar cuánto se gana, cómo continuar estudiando o agendar una visita a los talleres.`,
+          onEnter: () => showSpecialtyImage(key),
+          chips: [
+            { label: "Ver especialidad completa", href: `especialidades.html#${key}` },
+            { label: "❤️ Me interesa esta especialidad", next: `interest:${key}` },
+            { label: "🎥 Ver videos", next: `videos:${key}` },
+            { label: "💰 Ver sueldos", next: `salary:${key}` },
+            { label: "🎓 Continuidad de estudios", next: `continuity:${key}` },
+            { label: "📅 Agendar visita", href: "orientacion.html#acc-agenda" },
+            { label: "Ver otras especialidades", next: "list" },
+            { label: "Volver al inicio", next: "start" },
+          ],
+        };
+      }
+
+      function interestNode(key) {
+        const specialty = specialties[key];
+        return {
+          bot: `¿Confirmas que te interesa ${specialty.name}? 🎉`,
+          onEnter: () => showSpecialtyImage(key),
+          chips: [
+            { label: "Sí, me interesa 🎉", href: `especialidades.html#interes-${key}` },
+            { label: "No, seguir viendo", next: `spec:${key}` },
+          ],
+        };
+      }
+
+      function videosNode(key) {
+        const specialty = specialties[key];
+        return {
+          bot: `🎥 Videos de ${specialty.name}:`,
+          video: [`Un estudiante cuenta cómo es ${specialty.name}`, `Un profesor explica ${specialty.name}`],
+          onEnter: () => showSpecialtyImage(key),
+          chips: [
+            { label: "💰 Ver sueldos", next: `salary:${key}` },
+            { label: "🎓 Continuidad de estudios", next: `continuity:${key}` },
+            { label: "Volver a esta especialidad", next: `spec:${key}` },
+            { label: "Ver otras especialidades", next: "list" },
+          ],
+        };
+      }
+
+      function salaryNode(key) {
+        const specialty = specialties[key];
+        return {
+          bot: `💰 Sueldo en ${specialty.name}: ${salaryInfo[key]}`,
+          onEnter: () => showSpecialtyImage(key),
+          chips: [
+            { label: "🎓 Ver continuidad de estudios", next: `continuity:${key}` },
+            { label: "Volver a esta especialidad", next: `spec:${key}` },
+            { label: "Ver otras especialidades", next: "list" },
+          ],
+        };
+      }
+
+      function continuityNode(key) {
+        const specialty = specialties[key];
+        return {
+          bot: `🎓 Continuidad de estudios en ${specialty.name}: ${continuityInfo[key]}`,
+          onEnter: () => showSpecialtyImage(key),
+          chips: [
+            { label: "💰 Ver sueldos", next: `salary:${key}` },
+            { label: "Volver a esta especialidad", next: `spec:${key}` },
+            { label: "Ver otras especialidades", next: "list" },
+          ],
+        };
+      }
+
+      const nodes = {
+        start: {
+          bot: "¡Hola! Soy Sami 👋 Puedo ayudarte a conocer las especialidades técnicas. ¿Qué te gustaría hacer?",
+          onEnter: () => {
+            fadeSamiTo(idleImages[idleIndex], "¡Hola soy Sami! ¿Conversemos sobre tu futuro?");
+            startIdleRotation();
+          },
+          chips: [
+            { label: "¿Cuáles son las especialidades?", next: "list" },
+            { label: "No sé qué elegir, ayúdame", next: "quiz" },
+            { label: "¿Cómo funciona Camina TP?", next: "about" },
+          ],
+        },
+        list: {
+          bot: "Tenemos 5 especialidades. Elige una para conocer más:",
+          chips: [
+            ...Object.keys(specialties).map((key) => ({ label: specialties[key].name, next: `spec:${key}` })),
+            { label: "Volver", next: "start" },
+          ],
+        },
+        quiz: {
+          bot: "Cuéntame, ¿qué actividad te llama más la atención?",
+          chips: [
+            { label: "Reparar y diagnosticar", next: "spec:mecanica" },
+            { label: "Instalar y mantener equipos", next: "spec:refrigeracion" },
+            { label: "Diseñar y dibujar", next: "spec:dibujo" },
+            { label: "Organizar y coordinar", next: "spec:administracion" },
+            { label: "Crear piezas visuales", next: "spec:grafica" },
+          ],
+        },
+        about: {
+          bot: "Camina TP centraliza información técnico-profesional y te acompaña con Sami para que puedas preguntar, explorar, comparar y decidir informado.",
+          chips: [
+            { label: "Ver especialidades", next: "list" },
+            { label: "Volver", next: "start" },
+          ],
+        },
+      };
+
+      function goTo(key) {
+        let node;
+        if (key.startsWith("spec:")) {
+          node = specialtyNode(key.split(":")[1]);
+        } else if (key.startsWith("salary:")) {
+          node = salaryNode(key.split(":")[1]);
+        } else if (key.startsWith("continuity:")) {
+          node = continuityNode(key.split(":")[1]);
+        } else if (key.startsWith("videos:")) {
+          node = videosNode(key.split(":")[1]);
+        } else if (key.startsWith("interest:")) {
+          node = interestNode(key.split(":")[1]);
+        } else {
+          node = nodes[key];
+        }
+        if (!node) return;
+        if (node.onEnter) node.onEnter();
+        addMessage("bot", node.bot);
+        if (node.video) addVideoMessage(node.video);
+        renderChips(node.chips);
+      }
+
+      goTo("start");
+
+      chatForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const value = chatInput.value.trim();
+        if (!value) return;
+        addMessage("user", value);
+        chatInput.value = "";
+
+        const normalized = value.toLowerCase();
+        const matchedKey = Object.keys(specialties).find(
+          (key) => normalized.includes(key) || normalized.includes(specialties[key].name.toLowerCase())
+        );
+
+        chatChips.innerHTML = "";
+        window.setTimeout(() => {
+          if (matchedKey) {
+            goTo(`spec:${matchedKey}`);
+          } else if (
+            normalized.includes("cuáles son las especialidades") ||
+            normalized.includes("cuales son las especialidades") ||
+            normalized.includes("qué especialidades") ||
+            normalized.includes("que especialidades") ||
+            normalized === "especialidades"
+          ) {
+            goTo("list");
+          } else if (normalized.includes("no sé") || normalized.includes("no se") || normalized.includes("ayuda")) {
+            goTo("quiz");
+          } else {
+            askAI(value);
+          }
+        }, 380);
+      });
+
+      document.querySelectorAll("[data-modal]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById(`modal-${button.dataset.modal}`)?.showModal();
+        });
+      });
+
+      document.querySelectorAll(".lp-modal-close").forEach((button) => {
+        button.addEventListener("click", () => button.closest("dialog").close());
+      });
+
+      document.querySelectorAll("dialog.lp-modal").forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          const rect = dialog.getBoundingClientRect();
+          const inside =
+            event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+          if (!inside) dialog.close();
+        });
+      });
+    </script>
+  </body>
+</html>

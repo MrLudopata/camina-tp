@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camina TP | Especialidades</title>
+    <meta name="description" content="Explora las cinco especialidades técnico-profesionales del Liceo Politécnico Los Arenales con Camina TP y Sami." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .mp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .mp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .mp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-theme-toggle:hover,
+      .mp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .mp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .mp-main {
+        display: flex;
+        justify-content: center;
+        padding: 20px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .mp-box {
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .mp-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 150ms ease, border-color 150ms ease, background 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      .mp-back--home {
+        border-color: var(--accent-line);
+        color: var(--green);
+      }
+
+      .mp-back--home:hover {
+        background: var(--green-soft);
+        transform: translateX(-3px);
+      }
+
+      .mp-back--section {
+        border-color: rgba(63, 208, 201, 0.45);
+        color: #3fd0c9;
+      }
+
+      .mp-back--section:hover {
+        background: rgba(63, 208, 201, 0.14);
+        border-color: #3fd0c9;
+        transform: translateX(-3px);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      @keyframes tileBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(10px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .mp-logo-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px 24px;
+        padding-top: 10px;
+      }
+
+      .mp-logo-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 176px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        animation: tileBounceIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-logo-tile:nth-child(1) {
+        animation-delay: 0ms;
+      }
+
+      .mp-logo-tile:nth-child(2) {
+        animation-delay: 60ms;
+      }
+
+      .mp-logo-tile:nth-child(3) {
+        animation-delay: 120ms;
+      }
+
+      .mp-logo-tile:nth-child(4) {
+        animation-delay: 180ms;
+      }
+
+      .mp-logo-tile:nth-child(5) {
+        animation-delay: 240ms;
+      }
+
+      .mp-logo-circle {
+        width: 156px;
+        height: 156px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+        transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+      }
+
+      .mp-logo-tile:active .mp-logo-circle {
+        transform: scale(0.9);
+        transition-duration: 100ms;
+      }
+
+      .mp-logo-circle img {
+        width: 60%;
+        height: 60%;
+        object-fit: contain;
+      }
+
+      .mp-logo-tile:hover .mp-logo-circle,
+      .mp-logo-tile:focus-visible .mp-logo-circle {
+        transform: translateY(-4px) scale(1.08);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+      }
+
+      .mp-logo-label {
+        color: var(--text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.25;
+      }
+
+      @keyframes viewBounceIn {
+        0% {
+          opacity: 0;
+          transform: translateY(16px) scale(0.95);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes samiRevealBounce {
+        0% {
+          opacity: 0;
+          transform: scale(0.55) translateY(14px);
+        }
+
+        65% {
+          opacity: 1;
+          transform: scale(1.08) translateY(-4px);
+        }
+
+        100% {
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      #gridView,
+      #detailView {
+        animation: viewBounceIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-detail-sami {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 6px;
+      }
+
+      .mp-detail-sami img {
+        width: min(220px, 70%);
+        height: auto;
+        animation: samiRevealBounce 550ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-detail-number {
+        margin: 0 0 6px;
+        color: var(--green);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-align: center;
+      }
+
+      .mp-detail-title {
+        margin: 0 0 14px;
+        font-size: 1.7rem;
+        line-height: 1.15;
+        text-align: center;
+      }
+
+      .mp-detail-desc {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      .mp-note {
+        margin: 0 0 20px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: var(--green-soft);
+      }
+
+      .mp-note span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--green);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+
+      .mp-note p {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .mp-accordion {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+
+      .mp-accordion summary {
+        padding: 14px 16px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.92rem;
+        list-style: none;
+      }
+
+      .mp-accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .mp-accordion summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .mp-accordion summary::after {
+        content: "+";
+        display: inline-block;
+        color: var(--green);
+        font-weight: 800;
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-accordion[open] summary::after {
+        transform: rotate(135deg);
+      }
+
+      .mp-accordion-body {
+        padding: 0 16px 16px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mp-accordion-body ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .mp-accordion-body li {
+        margin-bottom: 6px;
+      }
+
+      .mp-accordion-body p {
+        margin: 0;
+      }
+
+      .mp-video-section {
+        margin-bottom: 22px;
+      }
+
+      .mp-video-heading {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .mp-yt-card {
+        margin-bottom: 16px;
+      }
+
+      .mp-yt-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .mp-yt-thumb {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #142e21, #0a1a13);
+        display: grid;
+        place-items: center;
+      }
+
+      .mp-yt-play {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #ffffff;
+        font-size: 1.3rem;
+      }
+
+      .mp-yt-duration {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #ffffff;
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
+      .mp-yt-meta {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .mp-yt-avatar {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.72rem;
+      }
+
+      .mp-yt-title {
+        margin: 0 0 3px;
+        color: var(--text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .mp-yt-channel {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .mp-cta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-cta:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .mp-cta:active {
+        transform: scale(0.96);
+      }
+
+      .mp-save-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 22px;
+        padding: 13px 18px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, background 150ms ease;
+      }
+
+      .mp-save-btn:hover {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: translateY(-2px);
+      }
+
+      .mp-save-btn:active {
+        transform: scale(0.96);
+      }
+
+      .mp-save-btn:disabled {
+        opacity: 0.65;
+        cursor: progress;
+        transform: none;
+      }
+
+      .mp-interest-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 22px;
+        padding: 15px 20px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        font-size: 0.96rem;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+        box-shadow: 0 12px 26px rgba(43, 227, 137, 0.28);
+      }
+
+      .mp-interest-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .mp-interest-btn:active {
+        transform: scale(0.96);
+      }
+
+      #confirmView {
+        position: relative;
+        text-align: center;
+        padding-top: 6px;
+      }
+
+      .mp-confetti-layer {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 50;
+      }
+
+      .mp-confetti-piece {
+        position: absolute;
+        top: -12px;
+        width: 8px;
+        height: 14px;
+        opacity: 0.95;
+        animation-name: confettiFall;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.9;
+        }
+      }
+
+      @keyframes samiCelebrateBounce {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(20px) rotate(-8deg);
+        }
+
+        60% {
+          opacity: 1;
+          transform: scale(1.1) translateY(-6px) rotate(4deg);
+        }
+
+        100% {
+          transform: scale(1) translateY(0) rotate(0deg);
+        }
+      }
+
+      .mp-confirm-sami {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 6px;
+      }
+
+      .mp-confirm-sami img {
+        width: min(200px, 62%);
+        height: auto;
+        animation: samiCelebrateBounce 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-confirm-emoji {
+        margin: 0;
+        font-size: 2.2rem;
+        animation: tileBounceIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-confirm-title {
+        margin: 4px 0 12px;
+        font-size: 1.9rem;
+      }
+
+      .mp-confirm-text {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .mp-confirm-specialty {
+        margin: 0 0 26px;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .mp-confirm-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mp-confirm-actions .mp-back {
+        margin-bottom: 0;
+        justify-content: center;
+      }
+
+      @keyframes dialogBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateY(14px);
+        }
+
+        60% {
+          opacity: 1;
+          transform: scale(1.03) translateY(-2px);
+        }
+
+        100% {
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      @keyframes dialogBackdropFadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      dialog.mp-dialog {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        color: var(--text);
+        max-width: 360px;
+        width: 88vw;
+        padding: 22px;
+      }
+
+      dialog.mp-dialog[open] {
+        animation: dialogBounceIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      dialog.mp-dialog::backdrop {
+        background: rgba(4, 20, 12, 0.66);
+        backdrop-filter: blur(6px);
+        animation: dialogBackdropFadeIn 200ms ease;
+      }
+
+      .mp-dialog p {
+        margin: 0 0 18px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .mp-dialog-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mp-dialog-actions .mp-back {
+        margin-bottom: 0;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .mp-dialog .mp-dialog-label {
+        display: block;
+        margin: 0 0 6px;
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .mp-dialog .mp-dialog-reason {
+        width: 100%;
+        min-height: 64px;
+        margin: 0 0 8px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.85rem;
+        resize: vertical;
+      }
+
+      .mp-dialog .mp-dialog-reason:focus {
+        outline: 2px solid var(--green);
+        outline-offset: 1px;
+      }
+
+      .mp-dialog .mp-dialog-hint {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-align: left;
+        line-height: 1.35;
+      }
+
+      .mp-confirm-saved {
+        margin: 10px auto 0;
+        max-width: 420px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .mp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .mp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mp-header">
+      <a class="mp-brand" href="index.html">Camina TP</a>
+      <button type="button" id="themeToggle" class="mp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+    </header>
+
+    <main class="mp-main">
+      <div class="mp-box">
+        <a class="mp-back mp-back--home" href="index.html">← Volver al chat</a>
+
+        <div id="gridView">
+          <div class="mp-logo-grid" id="logoGrid"></div>
+        </div>
+
+        <div id="detailView" hidden>
+          <button type="button" class="mp-back mp-back--section" id="backToGrid">← Especialidades</button>
+
+          <div id="captureArea">
+            <div class="mp-detail-sami">
+              <img id="detailSamiImage" src="" alt="" width="1024" height="1536" />
+            </div>
+            <p class="mp-detail-number" id="detailNumber"></p>
+            <h1 class="mp-detail-title" id="detailTitle"></h1>
+            <p class="mp-detail-desc" id="detailDesc"></p>
+
+            <div class="mp-note" id="detailDistinction" hidden>
+              <span>UNA ESPECIALIDAD DISTINTIVA</span>
+              <p id="detailDistinctionText"></p>
+            </div>
+
+            <div class="mp-video-section">
+              <p class="mp-video-heading">Videos de esta especialidad</p>
+
+              <div class="mp-yt-card">
+                <div class="mp-yt-thumb">
+                  <span class="mp-yt-play">▶</span>
+                  <span class="mp-yt-duration">Próximamente</span>
+                </div>
+                <div class="mp-yt-meta">
+                  <span class="mp-yt-avatar">CT</span>
+                  <div>
+                    <p class="mp-yt-title">Un estudiante cuenta cómo es esta especialidad</p>
+                    <p class="mp-yt-channel">Camina TP</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mp-yt-card">
+                <div class="mp-yt-thumb">
+                  <span class="mp-yt-play">▶</span>
+                  <span class="mp-yt-duration">Próximamente</span>
+                </div>
+                <div class="mp-yt-meta">
+                  <span class="mp-yt-avatar">CT</span>
+                  <div>
+                    <p class="mp-yt-title">Un profesor explica esta especialidad</p>
+                    <p class="mp-yt-channel">Camina TP</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details class="mp-accordion">
+              <summary>¿Qué aprenderás?</summary>
+              <div class="mp-accordion-body"><ul id="detailLearn"></ul></div>
+            </details>
+
+            <details class="mp-accordion">
+              <summary>Habilidades que desarrollarás</summary>
+              <div class="mp-accordion-body"><ul id="detailSkills"></ul></div>
+            </details>
+
+            <details class="mp-accordion">
+              <summary>¿Dónde podrías trabajar?</summary>
+              <div class="mp-accordion-body"><p id="detailWhere"></p></div>
+            </details>
+
+            <details class="mp-accordion">
+              <summary>¿Cómo puedes continuar estudiando?</summary>
+              <div class="mp-accordion-body"><p id="detailContinue"></p></div>
+            </details>
+
+            <div class="mp-note">
+              <span>¿TE PODRÍA INTERESAR SI…</span>
+              <p id="detailInterest"></p>
+            </div>
+          </div>
+
+          <button type="button" class="mp-interest-btn" id="interestBtn">❤️ Me interesa esta especialidad</button>
+          <button type="button" class="mp-save-btn" id="saveNoteBtn">📸 Guardar como apunte</button>
+          <a class="mp-cta" href="index.html">Conversar con Sami sobre esto →</a>
+        </div>
+
+        <div id="confirmView" hidden>
+          <div class="mp-confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+          <div class="mp-confirm-sami">
+            <img id="confirmSamiImage" src="" alt="" width="1024" height="1536" />
+          </div>
+          <p class="mp-confirm-emoji">🎉</p>
+          <h1 class="mp-confirm-title">¡Felicidades!</h1>
+          <p class="mp-confirm-text">Que te haya interesado realmente una especialidad es algo muy importante: es un paso grande en tu camino técnico-profesional.</p>
+          <p class="mp-confirm-specialty" id="confirmSpecialtyName"></p>
+          <p class="mp-confirm-saved" id="interestSavedNote"></p>
+          <div class="mp-confirm-actions">
+            <a class="mp-cta" href="orientacion.html#acc-agenda">📅 Agendar una visita</a>
+            <a class="mp-back mp-back--home" href="index.html">💬 Conversar con Sami</a>
+            <button type="button" class="mp-back mp-back--section" id="confirmBackToGrid">← Volver a especialidades</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="mp-dialog" id="interestDialog">
+      <p id="interestDialogText">¿Confirmas que te interesa esta especialidad?</p>
+      <label class="mp-dialog-label" for="interestReason">¿Por qué te interesa? (opcional)</label>
+      <textarea class="mp-dialog-reason" id="interestReason" rows="2" maxlength="300" placeholder="Cuéntalo en una frase. No escribas datos personales."></textarea>
+      <p class="mp-dialog-hint">Se guarda solo la especialidad y tu motivo, sin nombre ni datos personales.</p>
+      <div class="mp-dialog-actions">
+        <button type="button" class="mp-cta" id="interestConfirmYes">Sí, me interesa 🎉</button>
+        <button type="button" class="mp-back mp-back--section" id="interestConfirmNo">Cancelar</button>
+      </div>
+    </dialog>
+
+    <footer class="mp-footer">
+      <p class="mp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          rootEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-page-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-page-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const specialties = {
+        mecanica: {
+          number: "ESPECIALIDAD 01",
+          name: "Mecánica Automotriz",
+          logo: "assets/insignia-mecanica-transparente.png",
+          samiImage: "assets/sami-mecanica.png",
+          desc: "Esta especialidad prepara a sus estudiantes para diagnosticar, mantener y reparar vehículos, combinando conocimientos de mecánica, electricidad y electrónica automotriz.",
+          learn: [
+            "Uso seguro de herramientas y equipos.",
+            "Metrología e interpretación de manuales técnicos.",
+            "Motores, sistemas eléctricos y electrónicos.",
+            "Diagnóstico de fallas y mantenimiento preventivo y correctivo.",
+            "Dirección, suspensión, frenos y transmisión.",
+          ],
+          skills: [
+            "Resolución de problemas técnicos.",
+            "Precisión y trabajo seguro.",
+            "Diagnóstico y análisis.",
+            "Trabajo práctico y colaborativo.",
+            "Responsabilidad en el uso de equipos.",
+          ],
+          interest: "Te atrae comprender cómo funcionan los vehículos, disfrutas reparar y prefieres aprender mediante actividades prácticas.",
+          where: "Talleres mecánicos, concesionarios, empresas de transporte, minería, plantas de revisión técnica y servicios relacionados con maquinaria y equipos.",
+          continueStudy: "Podrías explorar carreras técnicas o profesionales vinculadas con mecánica automotriz, mantenimiento, maquinaria, electricidad automotriz e ingeniería.",
+        },
+        refrigeracion: {
+          number: "ESPECIALIDAD 02",
+          name: "Refrigeración y Climatización",
+          logo: "assets/logo-climatizacion.jpeg",
+          samiImage: "assets/sami-refrigeracion.png",
+          desc: "Esta especialidad forma estudiantes capaces de participar en la instalación, mantenimiento, diagnóstico y reparación de sistemas de refrigeración, climatización y aire acondicionado.",
+          distinction: "De acuerdo con la información entregada por el proyecto, el Liceo Politécnico Los Arenales sería el único establecimiento de la comuna que imparte esta especialidad.",
+          learn: [
+            "Fundamentos de termodinámica y transferencia de calor.",
+            "Electricidad básica aplicada.",
+            "Ciclo de refrigeración, compresores, condensadores y evaporadores.",
+            "Manejo técnico de refrigerantes.",
+            "Instalación, mantenimiento, automatización y diagnóstico de fallas.",
+          ],
+          skills: ["Diagnóstico técnico.", "Instalación y mantenimiento.", "Resolución de fallas.", "Trabajo seguro y preciso.", "Uso responsable de herramientas y equipos."],
+          interest: "Te interesa comprender los sistemas de frío y climatización, la electricidad, la energía y la mantención.",
+          where: "Empresas de climatización, minería, hospitales, supermercados, hoteles, industria alimentaria, plantas industriales y servicios de instalación y mantenimiento.",
+          continueStudy: "Podrías considerar estudios técnicos o profesionales relacionados con refrigeración, climatización, electricidad, automatización, mantenimiento e ingeniería.",
+        },
+        dibujo: {
+          number: "ESPECIALIDAD 03",
+          name: "Dibujo Técnico",
+          logo: "assets/Insignia_Dibujo_Tecnico.png",
+          samiImage: "assets/sami-dibujo.png",
+          desc: "Esta especialidad enseña a representar ideas, piezas, espacios y proyectos mediante planos técnicos elaborados de forma manual y digital.",
+          learn: [
+            "Herramientas de dibujo técnico, AutoCAD y dibujo asistido por computador.",
+            "Interpretación y elaboración de planos.",
+            "Dibujo mecánico y arquitectónico.",
+            "Levantamientos y representación de espacios.",
+            "Escalas, medidas, acotaciones y normas técnicas ISO pertinentes.",
+          ],
+          skills: ["Precisión y visión espacial.", "Interpretación técnica.", "Manejo de software especializado.", "Organización y atención al detalle."],
+          interest: "Disfrutas dibujar, diseñar o representar ideas y te interesan la arquitectura, ingeniería, construcción o minería.",
+          where: "Constructoras, oficinas de arquitectura, empresas de ingeniería, minería, industria, diseño, municipalidades y servicios públicos relacionados.",
+          continueStudy: "Podrías explorar estudios relacionados con construcción, arquitectura, diseño, dibujo técnico, ingeniería y tecnología.",
+        },
+        administracion: {
+          number: "ESPECIALIDAD 04",
+          name: "Administración con mención en Logística",
+          logo: "assets/Logo_Administracion.png",
+          samiImage: "assets/sami-administracion.png",
+          desc: "Esta especialidad prepara a sus estudiantes para apoyar procesos administrativos y logísticos relacionados con documentación, inventario, almacenamiento, distribución y atención de requerimientos dentro de una organización.",
+          learn: [
+            "Procesos administrativos, documentación y registro.",
+            "Inventario y control de existencias.",
+            "Almacenamiento y distribución.",
+            "Uso de herramientas digitales.",
+            "Comunicación, organización, responsabilidad y trabajo en equipo.",
+          ],
+          skills: ["Organización y planificación.", "Manejo de información.", "Coordinación de recursos y procesos.", "Comunicación y atención al detalle."],
+          interest: "Te interesan la organización, la planificación, los documentos, las herramientas digitales y la coordinación de procesos.",
+          where: "En sectores y organizaciones que desarrollan procesos administrativos, de almacenamiento, inventario, distribución y operaciones.",
+          continueStudy: "Podrías considerar estudios relacionados con administración, logística, contabilidad, comercio, operaciones e ingeniería.",
+        },
+        grafica: {
+          number: "ESPECIALIDAD 05",
+          name: "Gráfica",
+          logo: "assets/logo-grafica-transparente.png",
+          samiImage: "assets/sami-grafica.png",
+          desc: "Esta especialidad vincula creatividad, comunicación y producción técnica para desarrollar piezas gráficas destinadas a distintos medios y necesidades.",
+          learn: [
+            "Comunicación visual, diseño y composición.",
+            "Preparación de archivos y producción gráfica.",
+            "Uso de herramientas y software.",
+            "Color, tipografía e imagen.",
+            "Procesos de trabajo precisos y colaborativos.",
+          ],
+          skills: ["Creatividad aplicada.", "Comunicación visual.", "Precisión y atención al detalle.", "Uso de herramientas digitales.", "Trabajo colaborativo."],
+          interest: "Te atraen el diseño, la comunicación visual, la ilustración, la imagen y los procesos de producción.",
+          where: "En espacios vinculados con diseño, comunicación visual, producción e impresión de piezas gráficas.",
+          continueStudy: "Podrías explorar estudios relacionados con diseño, comunicación visual, producción gráfica y tecnología.",
+        },
+      };
+
+      const logoGrid = document.getElementById("logoGrid");
+      const gridView = document.getElementById("gridView");
+      const detailView = document.getElementById("detailView");
+      const backToGrid = document.getElementById("backToGrid");
+
+      Object.keys(specialties).forEach((key) => {
+        const specialty = specialties[key];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mp-logo-tile";
+        button.innerHTML = `
+          <span class="mp-logo-circle"><img src="${specialty.logo}" alt="" /></span>
+          <span class="mp-logo-label">${specialty.name}</span>
+        `;
+        button.addEventListener("click", () => showDetail(key));
+        logoGrid.appendChild(button);
+      });
+
+      function fillList(id, items) {
+        const list = document.getElementById(id);
+        list.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+      }
+
+      let currentKey = null;
+
+      function showDetail(key) {
+        const specialty = specialties[key];
+        if (!specialty) return;
+        currentKey = key;
+
+        const samiImage = document.getElementById("detailSamiImage");
+        samiImage.onerror = () => {
+          samiImage.onerror = null;
+          samiImage.src = "assets/sami-hero.png";
+        };
+        samiImage.src = specialty.samiImage;
+        samiImage.alt = `Sami vestido para ${specialty.name}`;
+
+        document.getElementById("detailNumber").textContent = specialty.number;
+        document.getElementById("detailTitle").textContent = specialty.name;
+        document.getElementById("detailDesc").textContent = specialty.desc;
+        document.getElementById("detailInterest").textContent = specialty.interest;
+        document.getElementById("detailWhere").textContent = specialty.where;
+        document.getElementById("detailContinue").textContent = specialty.continueStudy;
+        fillList("detailLearn", specialty.learn);
+        fillList("detailSkills", specialty.skills);
+
+        const distinctionBox = document.getElementById("detailDistinction");
+        if (specialty.distinction) {
+          document.getElementById("detailDistinctionText").textContent = specialty.distinction;
+          distinctionBox.hidden = false;
+        } else {
+          distinctionBox.hidden = true;
+        }
+
+        gridView.hidden = true;
+        detailView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.history.replaceState(null, "", `#${key}`);
+      }
+
+      function showGrid() {
+        detailView.hidden = true;
+        confirmView.hidden = true;
+        gridView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+
+      backToGrid.addEventListener("click", showGrid);
+
+      const confirmView = document.getElementById("confirmView");
+      const confettiLayer = document.getElementById("confettiLayer");
+      const interestBtn = document.getElementById("interestBtn");
+      const confirmBackToGrid = document.getElementById("confirmBackToGrid");
+
+      const confettiColors = ["#2be389", "#f4cf5c", "#7d97ff", "#ff8fb1", "#3fd0c9", "#ffffff"];
+
+      function launchConfetti() {
+        confettiLayer.innerHTML = "";
+        const pieceCount = 60;
+        for (let i = 0; i < pieceCount; i++) {
+          const piece = document.createElement("span");
+          piece.className = "mp-confetti-piece";
+          const left = Math.random() * 100;
+          const duration = 2.4 + Math.random() * 2;
+          const delay = Math.random() * 1.2;
+          const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+          const size = 6 + Math.random() * 6;
+          piece.style.left = `${left}%`;
+          piece.style.backgroundColor = color;
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * 1.6}px`;
+          piece.style.animationDuration = `${duration}s`;
+          piece.style.animationDelay = `${delay}s`;
+          piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+          confettiLayer.appendChild(piece);
+        }
+        window.setTimeout(() => {
+          confettiLayer.innerHTML = "";
+        }, 4800);
+      }
+
+      function showConfirm() {
+        if (!currentKey) return;
+        const specialty = specialties[currentKey];
+
+        const confirmSamiImage = document.getElementById("confirmSamiImage");
+        confirmSamiImage.onerror = () => {
+          confirmSamiImage.onerror = null;
+          confirmSamiImage.src = "assets/sami-hero.png";
+        };
+        confirmSamiImage.src = specialty.samiImage;
+        confirmSamiImage.alt = `Sami celebrando junto a ti por elegir ${specialty.name}`;
+        document.getElementById("confirmSpecialtyName").textContent = `Elegiste: ${specialty.name}`;
+        interestSavedNote.textContent = "";
+
+        detailView.hidden = true;
+        confirmView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        launchConfetti();
+      }
+
+      const interestDialog = document.getElementById("interestDialog");
+      const interestDialogText = document.getElementById("interestDialogText");
+      const interestConfirmYes = document.getElementById("interestConfirmYes");
+      const interestConfirmNo = document.getElementById("interestConfirmNo");
+      const interestReason = document.getElementById("interestReason");
+      const interestSavedNote = document.getElementById("interestSavedNote");
+
+      async function registerInterest(specialtyKey, reason) {
+        if (!specialtyKey) return;
+        interestSavedNote.textContent = "Registrando tu interés…";
+        try {
+          const response = await fetch("/api/interests", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ specialty: specialtyKey, reason }),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          interestSavedNote.textContent = "Interés registrado para la demo (sin datos personales).";
+        } catch (error) {
+          interestSavedNote.textContent = "Tu interés quedó solo en pantalla: no se pudo registrar en el servidor.";
+        }
+      }
+
+      interestBtn.addEventListener("click", () => {
+        if (!currentKey) return;
+        interestDialogText.textContent = `¿Confirmas que te interesa ${specialties[currentKey].name}?`;
+        interestReason.value = "";
+        interestDialog.showModal();
+      });
+
+      interestConfirmYes.addEventListener("click", () => {
+        const specialtyKey = currentKey;
+        const reason = (interestReason.value || "").trim().slice(0, 300);
+        interestDialog.close();
+        showConfirm();
+        registerInterest(specialtyKey, reason);
+      });
+
+      interestConfirmNo.addEventListener("click", () => interestDialog.close());
+
+      interestDialog.addEventListener("click", (event) => {
+        const rect = interestDialog.getBoundingClientRect();
+        const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inside) interestDialog.close();
+      });
+
+      confirmBackToGrid.addEventListener("click", showGrid);
+
+      const saveNoteBtn = document.getElementById("saveNoteBtn");
+      const captureArea = document.getElementById("captureArea");
+
+      async function saveAsNote() {
+        if (typeof html2canvas !== "function") {
+          alert("No se pudo cargar la herramienta de captura. Revisa tu conexión e inténtalo de nuevo.");
+          return;
+        }
+
+        const originalLabel = saveNoteBtn.textContent;
+        saveNoteBtn.disabled = true;
+        saveNoteBtn.textContent = "Generando…";
+
+        const accordions = [...captureArea.querySelectorAll("details.mp-accordion")];
+        const previousOpenStates = accordions.map((details) => details.open);
+        accordions.forEach((details) => {
+          details.open = true;
+        });
+
+        await new Promise((resolve) => window.requestAnimationFrame(resolve));
+
+        try {
+          const canvas = await html2canvas(captureArea, {
+            backgroundColor: getComputedStyle(document.body).backgroundColor,
+            useCORS: true,
+            scale: 2,
+          });
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          const fileName = `camina-tp-${currentKey || "especialidad"}.png`;
+          const file = new File([blob], fileName, { type: "image/png" });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: "Camina TP", text: "Apunte de especialidad técnica" });
+              return;
+            } catch (shareError) {
+              if (shareError && shareError.name === "AbortError") return;
+            }
+          }
+
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+        } catch (error) {
+          console.error("saveAsNote error:", error);
+          alert(`No se pudo generar la captura. Detalle: ${error && error.message ? error.message : error}`);
+        } finally {
+          accordions.forEach((details, index) => {
+            details.open = previousOpenStates[index];
+          });
+          saveNoteBtn.disabled = false;
+          saveNoteBtn.textContent = originalLabel;
+        }
+      }
+
+      saveNoteBtn.addEventListener("click", saveAsNote);
+
+      const initialHash = window.location.hash.slice(1);
+      if (initialHash.startsWith("interes-")) {
+        const interesKey = initialHash.slice("interes-".length);
+        if (specialties[interesKey]) {
+          showDetail(interesKey);
+          showConfirm();
+        }
+      } else if (specialties[initialHash]) {
+        showDetail(initialHash);
+      }
+    </script>
+  </body>
+</html>

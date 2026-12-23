@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camina TP | Quiénes somos</title>
+    <meta name="description" content="Conoce el origen, propósito, equipo e impacto de Camina TP y descubre cómo Sami acompaña la orientación técnico-profesional." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .mp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .mp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .mp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-theme-toggle:hover,
+      .mp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .mp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .mp-main {
+        display: flex;
+        justify-content: center;
+        padding: 20px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .mp-box {
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .mp-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-back:hover {
+        background: var(--green-soft);
+        transform: translateX(-3px);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      .mp-intro {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+
+      .mp-intro img {
+        width: min(180px, 55%);
+        height: auto;
+        margin-bottom: 14px;
+      }
+
+      .mp-intro h1 {
+        margin: 0 0 12px;
+        font-size: 1.8rem;
+        line-height: 1.15;
+      }
+
+      .mp-intro p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .mp-section {
+        margin-bottom: 30px;
+      }
+
+      .mp-eyebrow {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--green);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+
+      .mp-section h2 {
+        margin: 0 0 14px;
+        font-size: 1.35rem;
+        line-height: 1.2;
+      }
+
+      .mp-section p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .mp-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .mp-steps {
+        list-style: none;
+        margin: 18px 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mp-steps li {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+      }
+
+      .mp-steps span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+
+      .mp-steps strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.94rem;
+      }
+
+      .mp-steps p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .mp-note {
+        margin: 0;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: var(--green-soft);
+        color: var(--text);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      @keyframes tileBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(10px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .mp-accordion {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+
+      .mp-accordion summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.92rem;
+        list-style: none;
+      }
+
+      .mp-accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .mp-accordion summary::after {
+        content: "+";
+        display: inline-block;
+        color: var(--green);
+        font-weight: 800;
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-accordion[open] summary::after {
+        transform: rotate(135deg);
+      }
+
+      .mp-accordion-body {
+        padding: 0 16px 16px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mp-accordion-body p {
+        margin: 0 0 10px;
+      }
+
+      .mp-accordion-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .mp-goals {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .mp-goals li {
+        margin-bottom: 8px;
+      }
+
+      .mp-ods-grid {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 18px 0;
+      }
+
+      .mp-ods-tile {
+        width: 58px;
+        height: 58px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        overflow: hidden;
+        padding: 0;
+        cursor: pointer;
+        background: var(--panel);
+        animation: tileBounceIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease;
+      }
+
+      .mp-ods-tile:nth-child(1) {
+        animation-delay: 0ms;
+      }
+
+      .mp-ods-tile:nth-child(2) {
+        animation-delay: 60ms;
+      }
+
+      .mp-ods-tile:nth-child(3) {
+        animation-delay: 120ms;
+      }
+
+      .mp-ods-tile:nth-child(4) {
+        animation-delay: 180ms;
+      }
+
+      .mp-ods-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .mp-ods-tile:hover {
+        transform: translateY(-3px) scale(1.06);
+      }
+
+      .mp-ods-tile:active {
+        transform: scale(0.92);
+      }
+
+      .mp-ods-tile.active {
+        border-color: var(--ods-color, var(--green));
+      }
+
+      .mp-ods-detail {
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .mp-ods-detail span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--ods-color, var(--green));
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+
+      .mp-ods-detail p {
+        margin: 0;
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .mp-team {
+        display: flex;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .mp-person {
+        flex: 1;
+        text-align: center;
+        padding: 18px 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+      }
+
+      .mp-person-avatar {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        display: grid;
+        place-items: center;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+
+      .mp-person h3 {
+        margin: 0;
+        font-size: 0.94rem;
+      }
+
+      .mp-cta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 8px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-cta:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .mp-cta:active {
+        transform: scale(0.96);
+      }
+
+      .mp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .mp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mp-header">
+      <a class="mp-brand" href="index.html">Camina TP</a>
+      <button type="button" id="themeToggle" class="mp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+    </header>
+
+    <main class="mp-main">
+      <div class="mp-box">
+        <a class="mp-back" href="index.html">← Volver al chat</a>
+
+        <div class="mp-intro">
+          <img src="assets/sami-guides.png" alt="Sami, agente IA de Camina TP" />
+          <h1>Conoce Camina TP</h1>
+          <p>Un proyecto creado para acercar la orientación técnico-profesional a estudiantes que necesitan conocer sus opciones, resolver sus dudas y avanzar con mayor seguridad.</p>
+        </div>
+
+        <details class="mp-accordion">
+          <summary>¿Qué es Camina TP?</summary>
+          <div class="mp-accordion-body">
+            <p>Camina TP es un proyecto de orientación técnico-profesional que centraliza información y la transforma en una experiencia cercana, clara y accesible para estudiantes.</p>
+            <p>A través de Sami, su agente de inteligencia artificial, permite conocer especialidades, explorar intereses, comparar alternativas y resolver dudas relacionadas con la formación técnica, el campo laboral y la continuidad de estudios.</p>
+            <p>La página web nace como el espacio que reúne estos recursos y potencia las capacidades de Sami, permitiendo que cada estudiante encuentre orientación en un mismo lugar.</p>
+          </div>
+        </details>
+
+        <details class="mp-accordion">
+          <summary>¿Cómo te acompaña Sami?</summary>
+          <div class="mp-accordion-body">
+            <p>Sami es un agente de inteligencia artificial creado para acompañar a estudiantes durante su proceso de orientación técnico-profesional.</p>
+            <p>Puede responder preguntas, entregar información clara, ayudar a explorar intereses y facilitar la comparación entre distintas opciones. Su función no es decidir por el estudiante, sino ofrecerle herramientas para que pueda construir su propio camino de manera informada.</p>
+
+            <ol class="mp-steps">
+              <li><span>1</span><div><strong>Pregunta</strong><p>Resuelve dudas mediante una conversación sencilla.</p></div></li>
+              <li><span>2</span><div><strong>Explora</strong><p>Conoce especialidades, intereses y posibilidades.</p></div></li>
+              <li><span>3</span><div><strong>Compara</strong><p>Observa diferencias entre distintas alternativas.</p></div></li>
+              <li><span>4</span><div><strong>Decide informado</strong><p>Toma tu propia decisión con herramientas claras.</p></div></li>
+            </ol>
+
+            <div class="mp-note">Camina TP acompaña el proceso sin decidir por el estudiante. La decisión siempre permanece en sus manos.</div>
+          </div>
+        </details>
+
+        <details class="mp-accordion">
+          <summary>¿Por qué se llama Sami?</summary>
+          <div class="mp-accordion-body">
+            <p>En quechua, sami se relaciona con la dicha, la felicidad, la suerte y la fortuna. Es un nombre que representa aquello que deseamos para cada estudiante: que pueda descubrir oportunidades, avanzar con confianza y encontrar un camino que tenga sentido para su futuro.</p>
+            <p>Su origen andino también conecta al personaje con el territorio y con una identidad cercana a nuestra realidad.</p>
+          </div>
+        </details>
+
+        <details class="mp-accordion">
+          <summary>¿Por qué es una chinchilla?</summary>
+          <div class="mp-accordion-body">
+            <p>Sami es una chinchilla porque este pequeño animal forma parte de la fauna de los Andes y representa cualidades profundamente vinculadas con Camina TP.</p>
+            <p>Su capacidad para habitar ambientes exigentes nos habla de adaptación y resiliencia. Su vínculo con Chile y su delicada situación de conservación también nos recuerda la importancia de valorar nuestro entorno.</p>
+            <p>Así, Sami reúne identidad local, cercanía y perseverancia: una compañera pequeña, atenta y preparada para acompañar grandes decisiones.</p>
+          </div>
+        </details>
+
+        <details class="mp-accordion" style="margin-top: 20px;">
+          <summary>¿Qué buscamos?</summary>
+          <div class="mp-accordion-body">
+            <ul class="mp-goals">
+              <li>Acercar información técnico-profesional comprensible y ordenada.</li>
+              <li>Facilitar la exploración de intereses y alternativas formativas.</li>
+              <li>Reducir las barreras de acceso a la orientación.</li>
+              <li>Fortalecer la autonomía de los estudiantes.</li>
+              <li>Conectar la educación técnica con oportunidades de desarrollo personal, académico y laboral.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="mp-accordion">
+          <summary>Un proyecto con propósito</summary>
+          <div class="mp-accordion-body">
+            <p>Camina TP se vincula con los Objetivos de Desarrollo Sostenible porque entiende la orientación como una herramienta capaz de ampliar oportunidades, fortalecer trayectorias educativas y conectar a estudiantes con su futuro.</p>
+
+            <div class="mp-ods-grid" id="odsGrid"></div>
+            <div class="mp-ods-detail" id="odsDetail">
+              <span id="odsDetailLabel"></span>
+              <p id="odsDetailText"></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="mp-accordion">
+          <summary>¿Quién construyó Camina TP?</summary>
+          <div class="mp-accordion-body">
+            <p>Camina TP fue desarrollado por Dafne y Robert, estudiantes de 4.º Medio del Liceo Politécnico Los Arenales, desde una mirada estudiantil que conoce directamente las preguntas y decisiones de la educación técnico-profesional.</p>
+            <div class="mp-team">
+              <div class="mp-person"><div class="mp-person-avatar">D</div><h3>Dafne</h3></div>
+              <div class="mp-person"><div class="mp-person-avatar">R</div><h3>Robert</h3></div>
+            </div>
+          </div>
+        </details>
+
+        <a class="mp-cta" href="index.html">Conversar con Sami →</a>
+      </div>
+    </main>
+
+    <footer class="mp-footer">
+      <p class="mp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+    </footer>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          rootEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-page-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-page-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const odsData = {
+        ods4: { label: "ODS 4 · EDUCACIÓN DE CALIDAD", color: "#c5192d", logo: "assets/ODS-4.jpg", text: "Promueve el acceso a información y orientación que apoyan una educación más inclusiva y pertinente." },
+        ods8: { label: "ODS 8 · TRABAJO DECENTE Y CRECIMIENTO ECONÓMICO", color: "#a21942", logo: "assets/ODS-8.jpg", text: "Acerca a los estudiantes al mundo técnico, productivo y laboral." },
+        ods9: { label: "ODS 9 · INDUSTRIA, INNOVACIÓN E INFRAESTRUCTURA", color: "#fd6925", logo: "assets/ODS-9.png", text: "Utiliza tecnología e innovación para mejorar la experiencia de orientación." },
+        ods17: { label: "ODS 17 · ALIANZAS PARA LOGRAR LOS OBJETIVOS", color: "#19486a", logo: "assets/ODS-17.jpg", text: "Reconoce la importancia de la colaboración entre estudiantes, comunidad educativa y actores del entorno." },
+      };
+
+      const odsGrid = document.getElementById("odsGrid");
+      const odsDetail = document.getElementById("odsDetail");
+      const odsDetailLabel = document.getElementById("odsDetailLabel");
+      const odsDetailText = document.getElementById("odsDetailText");
+      const odsButtons = {};
+
+      Object.keys(odsData).forEach((key) => {
+        const ods = odsData[key];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mp-ods-tile";
+        button.style.setProperty("--ods-color", ods.color);
+        button.setAttribute("aria-label", ods.label);
+        button.innerHTML = `<img src="${ods.logo}" alt="" />`;
+        button.addEventListener("click", () => setOds(key));
+        odsGrid.appendChild(button);
+        odsButtons[key] = button;
+      });
+
+      function setOds(key) {
+        const ods = odsData[key];
+        if (!ods) return;
+        odsDetail.style.setProperty("--ods-color", ods.color);
+        odsDetailLabel.textContent = ods.label;
+        odsDetailText.textContent = ods.text;
+        Object.keys(odsButtons).forEach((k) => {
+          odsButtons[k].classList.toggle("active", k === key);
+        });
+      }
+
+      setOds("ods4");
+    </script>
+  </body>
+</html>

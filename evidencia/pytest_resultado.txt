@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\diego\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\diego\OneDrive\Desktop\Proyectos\ES3\plataforma_camina_tp
+collecting ... collected 39 items
+
+tests/test_server.py::test_health_sin_clave PASSED                       [  2%]
+tests/test_server.py::test_health_con_clave PASSED                       [  5%]
+tests/test_server.py::test_index_sirve_camina_tp PASSED                  [  7%]
+tests/test_server.py::test_paginas_estaticas_responden PASSED            [ 10%]
+tests/test_server.py::test_chat_mensaje_vacio PASSED                     [ 12%]
+tests/test_server.py::test_chat_sin_clave_usa_fallback PASSED            [ 15%]
+tests/test_server.py::test_chat_metodo_no_permitido PASSED               [ 17%]
+tests/test_server.py::test_archivos_sensibles_no_se_sirven PASSED        [ 20%]
+tests/test_server.py::test_assets_publicos_se_sirven PASSED              [ 23%]
+tests/test_server.py::test_chat_gemini_ok_arma_prompt_y_historial PASSED [ 25%]
+tests/test_server.py::test_chat_recorta_mensaje_largo PASSED             [ 28%]
+tests/test_server.py::test_chat_error_de_red_devuelve_fallback PASSED    [ 30%]
+tests/test_server.py::test_chat_http_error_devuelve_fallback PASSED      [ 33%]
+tests/test_server.py::test_chat_respuesta_vacia_devuelve_fallback PASSED [ 35%]
+tests/test_server.py::test_prompt_incluye_cinco_especialidades_y_reglas PASSED [ 38%]
+tests/test_server.py::test_interes_valido_se_registra PASSED             [ 41%]
+tests/test_server.py::test_interes_especialidad_invalida PASSED          [ 43%]
+tests/test_server.py::test_interes_sin_json_no_falla PASSED              [ 46%]
+tests/test_server.py::test_interes_motivo_largo_se_recorta PASSED        [ 48%]
+tests/test_server.py::test_metricas_cuentan_chat_exitoso_y_fallbacks PASSED [ 51%]
+tests/test_server.py::test_importar_bateria_real_alimenta_metricas PASSED [ 53%]
+tests/test_server.py::test_metricas_con_base_vacia PASSED                [ 56%]
+tests/test_server.py::test_base_demo_no_se_sirve_por_ruta_estatica PASSED [ 58%]
+tests/test_server.py::test_health_y_metrics_exponen_backend_supabase PASSED [ 61%]
+tests/test_supabase_store.py::test_is_configured_lee_entorno PASSED      [ 64%]
+tests/test_supabase_store.py::test_create_interest_llama_rpc_y_normaliza PASSED [ 66%]
+tests/test_supabase_store.py::test_create_interest_invalida_no_llama_red PASSED [ 69%]
+tests/test_supabase_store.py::test_create_interest_rpc_null_devuelve_none PASSED [ 71%]
+tests/test_supabase_store.py::test_create_interest_recorta_motivo PASSED [ 74%]
+tests/test_supabase_store.py::test_list_interests_limita_y_normaliza PASSED [ 76%]
+tests/test_supabase_store.py::test_list_interests_respuesta_vacia PASSED [ 79%]
+tests/test_supabase_store.py::test_record_chat_event_llama_rpc_y_acepta_204 PASSED [ 82%]
+tests/test_supabase_store.py::test_get_metrics_devuelve_json_de_la_rpc PASSED [ 84%]
+tests/test_supabase_store.py::test_import_battery_envia_solo_resumen_sin_preguntas_ni_respuestas PASSED [ 87%]
+tests/test_supabase_store.py::test_rpc_sin_configuracion_falla_sin_red PASSED [ 89%]
+tests/test_supabase_store.py::test_error_http_se_propaga_sin_exponer_clave PASSED [ 92%]
+tests/test_supabase_store.py::test_endpoints_sin_credenciales_supabase_devuelven_db_error PASSED [ 94%]
+tests/test_supabase_store.py::test_endpoints_flask_con_supabase_simulado PASSED [ 97%]
+tests/test_supabase_store.py::test_chat_no_se_rompe_si_falla_supabase PASSED [100%]
+
+============================= 39 passed in 0.37s ==============================

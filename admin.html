@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camina TP | Admin</title>
+    <meta name="description" content="Panel de administración de Camina TP con estadísticas de uso." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+        --bar-track: rgba(255, 255, 255, 0.06);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+        --bar-track: rgba(6, 31, 19, 0.07);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .mp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .mp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .mp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-theme-toggle:hover,
+      .mp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .mp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .mp-main {
+        display: flex;
+        justify-content: center;
+        padding: 20px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .mp-box {
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .mp-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-back:hover {
+        background: var(--green-soft);
+        transform: translateX(-3px);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      /* PIN screen */
+      .mp-pin-screen {
+        text-align: center;
+        padding-top: 20px;
+      }
+
+      .mp-pin-lock {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 1.8rem;
+      }
+
+      .mp-pin-screen h1 {
+        margin: 0 0 8px;
+        font-size: 1.4rem;
+      }
+
+      .mp-pin-screen p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mp-pin-dots {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .mp-pin-dots.mp-pin-error {
+        animation: pinShake 420ms ease;
+      }
+
+      @keyframes pinShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+
+        20%,
+        60% {
+          transform: translateX(-8px);
+        }
+
+        40%,
+        80% {
+          transform: translateX(8px);
+        }
+      }
+
+      .mp-pin-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        transition: background 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-pin-dot.filled {
+        background: var(--green);
+        border-color: var(--green);
+        transform: scale(1.15);
+      }
+
+      .mp-pin-error-text {
+        min-height: 20px;
+        margin: -16px 0 16px;
+        color: #ff8a8a;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .mp-keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .mp-key {
+        padding: 18px 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--text);
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, background 150ms ease;
+      }
+
+      .mp-key:hover {
+        border-color: var(--green);
+        background: var(--green-soft);
+      }
+
+      .mp-key:active {
+        transform: scale(0.92);
+      }
+
+      .mp-key--ghost {
+        border: 0;
+        background: transparent;
+        cursor: default;
+      }
+
+      .mp-key--ghost:hover {
+        border: 0;
+        background: transparent;
+      }
+
+      /* Dashboard */
+      .mp-dash-header {
+        margin-bottom: 22px;
+      }
+
+      .mp-dash-header h1 {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+      }
+
+      .mp-dash-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .mp-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .mp-stat-tile {
+        padding: 14px 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        text-align: center;
+      }
+
+      .mp-stat-value {
+        margin: 0 0 4px;
+        color: var(--green);
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .mp-stat-label {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        line-height: 1.3;
+      }
+
+      .mp-chart-card {
+        padding: 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        margin-bottom: 18px;
+      }
+
+      .mp-chart-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .mp-chart-header h2 {
+        margin: 0;
+        font-size: 0.98rem;
+      }
+
+      .mp-table-toggle {
+        flex-shrink: 0;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        padding: 5px 10px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .mp-table-toggle:hover {
+        color: var(--text);
+        border-color: var(--green);
+      }
+
+      .mp-bar-chart {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .mp-bar-row {
+        display: grid;
+        gap: 4px;
+      }
+
+      .mp-bar-row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .mp-bar-name {
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .mp-bar-number {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .mp-bar-track {
+        height: 20px;
+        border-radius: 4px;
+        background: var(--bar-track);
+        overflow: hidden;
+      }
+
+      .mp-bar-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 0 4px 4px 0;
+        background: var(--green);
+        opacity: var(--stage-opacity, 1);
+        transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mp-funnel-percent {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mp-line-chart {
+        position: relative;
+      }
+
+      .mp-line-chart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .mp-line-grid {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+
+      .mp-line-axis-label {
+        fill: var(--muted);
+        font-size: 10px;
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      .mp-line-area {
+        fill: var(--green);
+        opacity: 0.1;
+      }
+
+      .mp-line-path {
+        fill: none;
+        stroke: var(--green);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .mp-line-dot {
+        fill: var(--green);
+        stroke: var(--panel);
+        stroke-width: 2;
+      }
+
+      .mp-line-hit {
+        fill: transparent;
+      }
+
+      .mp-line-end-label {
+        fill: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      .mp-data-table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+
+      .mp-data-table th,
+      .mp-data-table td {
+        padding: 8px 6px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .mp-data-table th {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .mp-data-table td:last-child,
+      .mp-data-table th:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mp-dash-note {
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: var(--green-soft);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 22px;
+      }
+
+      .mp-dash-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: -8px 0 18px;
+      }
+
+      .mp-dash-status {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-align: right;
+        line-height: 1.3;
+      }
+
+      .mp-dash-status.mp-status-error {
+        color: #ff8a8a;
+      }
+
+      .mp-pill {
+        flex-shrink: 0;
+        max-width: 62%;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: var(--muted);
+        font-size: 0.66rem;
+        font-weight: 700;
+        text-align: right;
+        line-height: 1.3;
+      }
+
+      .mp-empty {
+        margin: 12px 0 0;
+        padding: 12px 14px;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      .mp-chat-detail {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+
+      .mp-table-wrap {
+        overflow-x: auto;
+      }
+
+      .mp-data-table .mp-reason-cell {
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+
+      .mp-data-table td:last-child,
+      .mp-data-table th:last-child {
+        white-space: nowrap;
+      }
+
+      .mp-dash-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .mp-dash-actions .mp-back {
+        margin-bottom: 0;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .mp-dash-note code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.78rem;
+      }
+
+      .mp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .mp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mp-header">
+      <a class="mp-brand" href="index.html">Camina TP</a>
+      <button type="button" id="themeToggle" class="mp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+    </header>
+
+    <main class="mp-main">
+      <div class="mp-box">
+        <a class="mp-back" href="index.html">← Volver al chat</a>
+
+        <div id="pinScreen" class="mp-pin-screen">
+          <div class="mp-pin-lock">🔒</div>
+          <h1>Panel de Administración</h1>
+          <p>Ingresa el PIN de 4 dígitos para continuar.</p>
+
+          <div class="mp-pin-dots" id="pinDots">
+            <span class="mp-pin-dot"></span>
+            <span class="mp-pin-dot"></span>
+            <span class="mp-pin-dot"></span>
+            <span class="mp-pin-dot"></span>
+          </div>
+
+          <p class="mp-pin-error-text" id="pinError"></p>
+
+          <div class="mp-keypad" id="keypad">
+            <button type="button" class="mp-key" data-digit="1">1</button>
+            <button type="button" class="mp-key" data-digit="2">2</button>
+            <button type="button" class="mp-key" data-digit="3">3</button>
+            <button type="button" class="mp-key" data-digit="4">4</button>
+            <button type="button" class="mp-key" data-digit="5">5</button>
+            <button type="button" class="mp-key" data-digit="6">6</button>
+            <button type="button" class="mp-key" data-digit="7">7</button>
+            <button type="button" class="mp-key" data-digit="8">8</button>
+            <button type="button" class="mp-key" data-digit="9">9</button>
+            <span class="mp-key mp-key--ghost" aria-hidden="true"></span>
+            <button type="button" class="mp-key" data-digit="0">0</button>
+            <button type="button" class="mp-key" id="pinBackspace" aria-label="Borrar">⌫</button>
+          </div>
+        </div>
+
+        <div id="dashboard" hidden>
+          <div class="mp-dash-header">
+            <h1>Panel de Administración</h1>
+            <p>Datos reales del prototipo · sesiones de prueba sin datos personales</p>
+          </div>
+
+          <div class="mp-dash-note" id="backendNote">
+            Este panel lee la base de la demo: intereses declarados en el sitio y resultados de las consultas al chat.
+            No guarda nombres, RUT, mensajes ni direcciones IP.
+          </div>
+
+          <div class="mp-dash-toolbar">
+            <button type="button" class="mp-table-toggle" id="refreshMetrics">↻ Actualizar</button>
+            <span class="mp-dash-status" id="metricsStatus">Cargando datos…</span>
+          </div>
+
+          <div class="mp-kpi-row">
+            <div class="mp-stat-tile">
+              <p class="mp-stat-value" id="kpiInterests">—</p>
+              <p class="mp-stat-label">Intereses declarados</p>
+            </div>
+            <div class="mp-stat-tile">
+              <p class="mp-stat-value" id="kpiChatTotal">—</p>
+              <p class="mp-stat-label">Consultas al chat</p>
+            </div>
+            <div class="mp-stat-tile">
+              <p class="mp-stat-value" id="kpiGemini">—</p>
+              <p class="mp-stat-label">Respuestas Gemini</p>
+            </div>
+            <div class="mp-stat-tile">
+              <p class="mp-stat-value" id="kpiLatency">—</p>
+              <p class="mp-stat-label">Latencia promedio</p>
+            </div>
+          </div>
+
+          <div class="mp-chart-card">
+            <div class="mp-chart-header">
+              <h2>Intereses declarados por especialidad</h2>
+              <span class="mp-pill" id="interestsOriginPill">sin registros</span>
+            </div>
+            <div class="mp-bar-chart" id="chartIntereses" role="img" aria-label="Intereses declarados por especialidad"></div>
+            <p class="mp-empty" id="interestsEmpty" hidden></p>
+          </div>
+
+          <div class="mp-chart-card">
+            <div class="mp-chart-header">
+              <h2>Últimos intereses declarados</h2>
+              <span class="mp-pill" id="interestsCountPill">0 registros</span>
+            </div>
+            <div class="mp-table-wrap">
+              <table class="mp-data-table" id="tableIntereses">
+                <thead>
+                  <tr>
+                    <th>Especialidad</th>
+                    <th>Motivo</th>
+                    <th>Cuándo</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="mp-empty" id="interestsTableEmpty" hidden></p>
+          </div>
+
+          <div class="mp-chart-card">
+            <div class="mp-chart-header">
+              <h2>Consultas al chat · resultados</h2>
+              <span class="mp-pill" id="chatOriginPill">sin registros</span>
+            </div>
+            <div class="mp-bar-chart" id="chartChat" role="img" aria-label="Resultados de las consultas al chat"></div>
+            <p class="mp-chat-detail" id="chatDetail">—</p>
+          </div>
+
+          <div class="mp-dash-actions">
+            <button type="button" class="mp-back" id="logoutBtn">🔒 Cerrar sesión de admin</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mp-footer">
+      <p class="mp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+    </footer>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          rootEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-page-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-page-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const CORRECT_PIN = "1234";
+      let enteredPin = "";
+
+      const pinScreen = document.getElementById("pinScreen");
+      const dashboard = document.getElementById("dashboard");
+      const pinDots = document.getElementById("pinDots");
+      const pinError = document.getElementById("pinError");
+      const keypad = document.getElementById("keypad");
+      const pinBackspace = document.getElementById("pinBackspace");
+
+      function renderPinDots() {
+        [...pinDots.children].forEach((dot, index) => {
+          dot.classList.toggle("filled", index < enteredPin.length);
+        });
+      }
+
+      function resetPin() {
+        enteredPin = "";
+        renderPinDots();
+      }
+
+      function checkPin() {
+        if (enteredPin === CORRECT_PIN) {
+          pinError.textContent = "";
+          showDashboard();
+        } else {
+          pinError.textContent = "PIN incorrecto. Inténtalo de nuevo.";
+          pinDots.classList.add("mp-pin-error");
+          window.setTimeout(() => {
+            pinDots.classList.remove("mp-pin-error");
+            resetPin();
+          }, 420);
+        }
+      }
+
+      keypad.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-digit]");
+        if (!button || enteredPin.length >= 4) return;
+        enteredPin += button.dataset.digit;
+        renderPinDots();
+        if (enteredPin.length === 4) {
+          window.setTimeout(checkPin, 150);
+        }
+      });
+
+      pinBackspace.addEventListener("click", () => {
+        enteredPin = enteredPin.slice(0, -1);
+        pinError.textContent = "";
+        renderPinDots();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (dashboard.hidden === false) return;
+        if (/^[0-9]$/.test(event.key) && enteredPin.length < 4) {
+          enteredPin += event.key;
+          renderPinDots();
+          if (enteredPin.length === 4) window.setTimeout(checkPin, 150);
+        } else if (event.key === "Backspace") {
+          enteredPin = enteredPin.slice(0, -1);
+          pinError.textContent = "";
+          renderPinDots();
+        }
+      });
+
+      const fmt = new Intl.NumberFormat("es-CL");
+
+      const els = {
+        backendNote: document.getElementById("backendNote"),
+        status: document.getElementById("metricsStatus"),
+        interests: document.getElementById("kpiInterests"),
+        chatTotal: document.getElementById("kpiChatTotal"),
+        gemini: document.getElementById("kpiGemini"),
+        latency: document.getElementById("kpiLatency"),
+        chartIntereses: document.getElementById("chartIntereses"),
+        interestsEmpty: document.getElementById("interestsEmpty"),
+        interestsOriginPill: document.getElementById("interestsOriginPill"),
+        interestsCountPill: document.getElementById("interestsCountPill"),
+        tableIntereses: document.querySelector("#tableIntereses tbody"),
+        interestsTableEmpty: document.getElementById("interestsTableEmpty"),
+        chartChat: document.getElementById("chartChat"),
+        chatOriginPill: document.getElementById("chatOriginPill"),
+        chatDetail: document.getElementById("chatDetail"),
+      };
+
+      function formatMs(ms) {
+        if (ms === null || ms === undefined) return "—";
+        if (ms >= 1000) {
+          return `${(ms / 1000).toLocaleString("es-CL", { maximumFractionDigits: 1 })} s`;
+        }
+        return `${fmt.format(ms)} ms`;
+      }
+
+      function formatDate(value) {
+        if (!value) return "—";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        return date.toLocaleString("es-CL", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value === null || value === undefined ? "" : value).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        }[ch]));
+      }
+
+      function originLabel(byOrigin) {
+        const parts = Object.entries(byOrigin || {}).map(([origin, count]) => {
+          if (origin === "bateria_15-12") return `${count} de la batería real (15-12)`;
+          if (origin === "demo") return `${count} en vivo`;
+          return `${count} (${origin})`;
+        });
+        return parts.length ? parts.join(" · ") : "sin registros";
+      }
+
+      function renderBars(container, items) {
+        const max = Math.max(1, ...items.map((item) => item.value));
+        container.innerHTML = items
+          .map((item) => {
+            const safeName = escapeHtml(item.name);
+            const percent = (item.value / max) * 100;
+            return `
+              <div class="mp-bar-row">
+                <div class="mp-bar-row-top">
+                  <span class="mp-bar-name">${safeName}</span>
+                  <span class="mp-bar-number">${fmt.format(item.value)}</span>
+                </div>
+                <div class="mp-bar-track" title="${safeName}: ${fmt.format(item.value)}">
+                  <div class="mp-bar-fill" data-width="${percent}"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function animateBars() {
+        document.querySelectorAll(".mp-bar-fill").forEach((fill) => {
+          const width = fill.dataset.width;
+          window.requestAnimationFrame(() => {
+            fill.style.width = `${width}%`;
+          });
+        });
+      }
+
+      function renderBackendNote() {
+        els.backendNote.innerHTML =
+          "Este panel lee la base en <strong>Supabase (PostgreSQL)</strong> a través del servidor Flask: intereses declarados en el sitio y resultados de las consultas al chat. No guarda nombres, RUT, mensajes ni direcciones IP.";
+      }
+
+      function renderDashboard(metrics, listing) {
+        const interests = metrics.interests || {};
+        const chat = metrics.chat || {};
+        const bySpecialty = interests.by_specialty || [];
+        const interestsTotal = interests.total || 0;
+        const chatTotal = chat.total || 0;
+
+        renderBackendNote();
+        els.interests.textContent = fmt.format(interestsTotal);
+        els.chatTotal.textContent = fmt.format(chatTotal);
+        els.gemini.textContent = fmt.format(chat.gemini || 0);
+        els.latency.textContent = formatMs(chat.avg_latency_ms);
+
+        els.interestsOriginPill.textContent = originLabel(interests.by_origin);
+        els.interestsCountPill.textContent = `${interestsTotal} ${interestsTotal === 1 ? "registro" : "registros"}`;
+
+        renderBars(
+          els.chartIntereses,
+          bySpecialty.map((item) => ({ name: item.name, value: item.count || 0 }))
+        );
+        els.interestsEmpty.hidden = interestsTotal > 0;
+        els.interestsEmpty.textContent =
+          "Aún no hay intereses registrados. En el sitio, elige una especialidad y pulsa «Me interesa»; el registro aparecerá aquí.";
+
+        const rows = listing.interests || [];
+        els.tableIntereses.innerHTML = rows
+          .map(
+            (item) => `
+              <tr>
+                <td>${escapeHtml(item.specialty_name || item.specialty)}</td>
+                <td class="mp-reason-cell">${escapeHtml(item.reason || "—")}</td>
+                <td>${escapeHtml(formatDate(item.created_at))}</td>
+              </tr>
+            `
+          )
+          .join("");
+        els.interestsTableEmpty.hidden = rows.length > 0;
+        els.interestsTableEmpty.textContent = "Sin registros todavía.";
+
+        const fallbackReasons = chat.fallback_reasons || {};
+        const fallbackDetail = Object.entries(fallbackReasons)
+          .map(([reason, n]) => `${reason}: ${n}`)
+          .join(" · ");
+        renderBars(els.chartChat, [
+          { name: "Respuestas Gemini", value: chat.gemini || 0 },
+          { name: "Fallback controlado", value: chat.fallback || 0 },
+        ]);
+        els.chatOriginPill.textContent = originLabel(chat.by_origin);
+        if (!chatTotal) {
+          els.chatDetail.textContent =
+            "Aún no hay consultas registradas. Cada POST /api/chat queda contado aquí (sin guardar el mensaje).";
+        } else {
+          const latency = `mín. ${formatMs(chat.min_latency_ms)} · prom. ${formatMs(chat.avg_latency_ms)} · máx. ${formatMs(chat.max_latency_ms)}`;
+          const reasons = fallbackDetail ? ` (${fallbackDetail})` : "";
+          els.chatDetail.textContent = `${fmt.format(chatTotal)} consultas · ${fmt.format(chat.gemini || 0)} Gemini · ${fmt.format(chat.fallback || 0)} fallback${reasons} · latencia ${latency}.`;
+        }
+        window.setTimeout(animateBars, 60);
+      }
+
+      async function loadDashboard() {
+        els.status.classList.remove("mp-status-error");
+        els.status.textContent = "Cargando datos…";
+        try {
+          const [metricsRes, interestsRes] = await Promise.all([
+            fetch("/api/metrics", { cache: "no-store" }),
+            fetch("/api/interests?limit=12", { cache: "no-store" }),
+          ]);
+          if (!metricsRes.ok || !interestsRes.ok) throw new Error("HTTP");
+          const metrics = await metricsRes.json();
+          const listing = await interestsRes.json();
+          renderDashboard(metrics, listing);
+          els.status.textContent = `Actualizado: ${formatDate(metrics.generated_at)}`;
+        } catch (error) {
+          els.status.classList.add("mp-status-error");
+          els.status.textContent = "No se pudieron cargar los datos. Verifica que el servidor Flask esté activo (python server.py).";
+        }
+      }
+
+      function showDashboard() {
+        pinScreen.hidden = true;
+        dashboard.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        loadDashboard();
+      }
+
+      document.getElementById("refreshMetrics").addEventListener("click", loadDashboard);
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        dashboard.hidden = true;
+        pinScreen.hidden = false;
+        resetPin();
+        pinError.textContent = "";
+      });
+
+      window.setInterval(() => {
+        if (!dashboard.hidden) loadDashboard();
+      }, 15000);
+        </script>
+  </body>
+</html>

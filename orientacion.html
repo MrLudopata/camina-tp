@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camina TP | Orientación</title>
+    <meta name="description" content="Agenda una visita, conoce a tus profesores y revisa datos reales de sueldos y continuidad de estudios por especialidad con Camina TP." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .mp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .mp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .mp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-theme-toggle:hover,
+      .mp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .mp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .mp-main {
+        display: flex;
+        justify-content: center;
+        padding: 20px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .mp-box {
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .mp-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-back:hover {
+        background: var(--green-soft);
+        transform: translateX(-3px);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      .mp-intro {
+        margin-bottom: 30px;
+      }
+
+      .mp-intro h1 {
+        margin: 0 0 10px;
+        font-size: 1.8rem;
+        line-height: 1.15;
+      }
+
+      .mp-intro p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      @keyframes tileBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(10px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .mp-accordion {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+
+      .mp-accordion summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 16px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.96rem;
+        list-style: none;
+      }
+
+      .mp-accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .mp-accordion summary::after {
+        content: "+";
+        flex-shrink: 0;
+        display: inline-block;
+        color: var(--green);
+        font-weight: 800;
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-accordion[open] summary::after {
+        transform: rotate(135deg);
+      }
+
+      .mp-accordion-body {
+        padding: 0 16px 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mp-accordion-body p {
+        margin: 0 0 12px;
+      }
+
+      .mp-accordion-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .mp-note {
+        margin: 0 0 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: var(--green-soft);
+        color: var(--text);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .mp-note ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .mp-note li {
+        margin-bottom: 6px;
+      }
+
+      .mp-note li:last-child {
+        margin-bottom: 0;
+      }
+
+      .mp-contact-list {
+        display: grid;
+        gap: 10px;
+        margin: 0 0 16px;
+      }
+
+      .mp-contact-row {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 10px;
+        align-items: start;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .mp-contact-row span.mp-contact-icon {
+        font-size: 1rem;
+      }
+
+      .mp-contact-row strong {
+        display: block;
+        color: var(--text);
+        font-size: 0.85rem;
+      }
+
+      .mp-contact-row small {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .mp-contact-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mp-contact-actions a {
+        flex: 1;
+        min-width: 130px;
+        text-align: center;
+        padding: 10px 14px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 700;
+        font-size: 0.84rem;
+        text-decoration: none;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-contact-actions a:hover {
+        transform: translateY(-2px);
+      }
+
+      .mp-contact-actions a:active {
+        transform: scale(0.96);
+      }
+
+      .mp-team {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .mp-person {
+        flex: 1;
+        min-width: 88px;
+        text-align: center;
+        padding: 14px 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        animation: tileBounceIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .mp-person:nth-child(1) {
+        animation-delay: 0ms;
+      }
+
+      .mp-person:nth-child(2) {
+        animation-delay: 50ms;
+      }
+
+      .mp-person:nth-child(3) {
+        animation-delay: 100ms;
+      }
+
+      .mp-person:nth-child(4) {
+        animation-delay: 150ms;
+      }
+
+      .mp-person:nth-child(5) {
+        animation-delay: 200ms;
+      }
+
+      .mp-person-avatar {
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        display: grid;
+        place-items: center;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+
+      .mp-person h3 {
+        margin: 0 0 3px;
+        font-size: 0.8rem;
+        line-height: 1.2;
+      }
+
+      .mp-person span {
+        color: var(--muted);
+        font-size: 0.7rem;
+        line-height: 1.2;
+      }
+
+      .mp-salary-card {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        margin-bottom: 10px;
+      }
+
+      .mp-salary-card h4 {
+        margin: 0 0 6px;
+        font-size: 0.92rem;
+        color: var(--text);
+      }
+
+      .mp-salary-figure {
+        color: var(--green);
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .mp-salary-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .mp-stat-callout {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 10px;
+        background: var(--green-soft);
+        margin-bottom: 14px;
+      }
+
+      .mp-stat-number {
+        color: var(--green);
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .mp-stat-callout p {
+        margin: 0;
+        color: var(--text);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .mp-sources {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .mp-sources p {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .mp-sources ol {
+        margin: 0;
+        padding-left: 16px;
+        color: var(--muted);
+        font-size: 0.74rem;
+        line-height: 1.5;
+      }
+
+      .mp-sources li {
+        margin-bottom: 6px;
+      }
+
+      .mp-sources a {
+        color: var(--green);
+        word-break: break-word;
+      }
+
+      .mp-steps {
+        list-style: none;
+        margin: 18px 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mp-steps li {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+      }
+
+      .mp-steps span {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+
+      .mp-steps span.mp-medal {
+        background: transparent;
+        font-size: 1.3rem;
+      }
+
+      @keyframes platinoShimmer {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        100% {
+          background-position: 200% 50%;
+        }
+      }
+
+      .mp-steps li.mp-tier-platino {
+        position: relative;
+        border: 2px solid rgba(180, 216, 222, 0.85);
+        background: linear-gradient(100deg, rgba(180, 216, 222, 0.16), rgba(43, 227, 137, 0.14), rgba(180, 216, 222, 0.16));
+        background-size: 220% 100%;
+        animation: tileBounceIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both, platinoShimmer 2.6s linear infinite;
+        transform: scale(1.03);
+      }
+
+      .mp-steps li.mp-tier-platino::after {
+        content: "TOP";
+        position: absolute;
+        top: -9px;
+        right: 12px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, #b4d8de, #2be389);
+        color: #04140c;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+
+      .mp-steps li.mp-tier-oro {
+        border-color: rgba(230, 181, 61, 0.5);
+        background: rgba(230, 181, 61, 0.08);
+      }
+
+      .mp-steps li.mp-tier-plata {
+        border-color: rgba(192, 197, 206, 0.5);
+        background: rgba(192, 197, 206, 0.07);
+      }
+
+      .mp-steps li.mp-tier-bronce {
+        border-color: rgba(196, 132, 79, 0.5);
+        background: rgba(196, 132, 79, 0.08);
+      }
+
+      .mp-steps strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.94rem;
+      }
+
+      .mp-steps p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .mp-cta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 8px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #04140c;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-cta:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .mp-cta:active {
+        transform: scale(0.96);
+      }
+
+      .mp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .mp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mp-header">
+      <a class="mp-brand" href="index.html">Camina TP</a>
+      <button type="button" id="themeToggle" class="mp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+    </header>
+
+    <main class="mp-main">
+      <div class="mp-box">
+        <a class="mp-back" href="index.html">← Volver al chat</a>
+
+        <div class="mp-intro">
+          <h1>Orientación</h1>
+          <p>Antes de elegir, resuelve tus dudas prácticas: agenda una visita, conoce a tus profesores y revisa datos reales de sueldos y continuidad de estudios.</p>
+        </div>
+
+        <details class="mp-accordion" id="acc-agenda">
+          <summary>📅 Agenda visita a laboratorios</summary>
+          <div class="mp-accordion-body">
+            <p>Conoce en terreno los talleres y laboratorios de cada especialidad. Coordina tu visita directamente con la orientadora del liceo.</p>
+            <div class="mp-note">Datos de ejemplo. Reemplaza esta información por los datos reales de tu establecimiento.</div>
+            <div class="mp-contact-list">
+              <div class="mp-contact-row"><span class="mp-contact-icon">👩‍🏫</span><div><strong>María Pérez</strong><small>Orientadora vocacional (ejemplo)</small></div></div>
+              <div class="mp-contact-row"><span class="mp-contact-icon">📞</span><div><strong>+56 9 1234 5678</strong><small>Teléfono de contacto (ejemplo)</small></div></div>
+              <div class="mp-contact-row"><span class="mp-contact-icon">✉️</span><div><strong>orientacion@losarenales.cl</strong><small>Correo electrónico (ejemplo)</small></div></div>
+              <div class="mp-contact-row"><span class="mp-contact-icon">📍</span><div><strong>Edificio A, oficina 12</strong><small>Ubicación de la oficina (ejemplo)</small></div></div>
+              <div class="mp-contact-row"><span class="mp-contact-icon">🕒</span><div><strong>Lunes a viernes, 09:00–13:00 hrs</strong><small>Horario de atención (ejemplo)</small></div></div>
+            </div>
+            <div class="mp-contact-actions">
+              <a href="tel:+56912345678">📞 Llamar</a>
+              <a href="mailto:orientacion@losarenales.cl">✉️ Escribir</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="mp-accordion" id="acc-profesores">
+          <summary>👩‍🏫 Conoce a los profesores</summary>
+          <div class="mp-accordion-body">
+            <p>Un rostro conocido antes del primer día ayuda a decidir con más confianza. Información de ejemplo, pendiente de reemplazar por el equipo docente real.</p>
+            <div class="mp-team">
+              <div class="mp-person"><div class="mp-person-avatar">?</div><h3>Nombre por confirmar</h3><span>Mecánica Automotriz</span></div>
+              <div class="mp-person"><div class="mp-person-avatar">?</div><h3>Nombre por confirmar</h3><span>Refrigeración y Climatización</span></div>
+              <div class="mp-person"><div class="mp-person-avatar">?</div><h3>Nombre por confirmar</h3><span>Dibujo Técnico</span></div>
+              <div class="mp-person"><div class="mp-person-avatar">?</div><h3>Nombre por confirmar</h3><span>Administración y Logística</span></div>
+              <div class="mp-person"><div class="mp-person-avatar">?</div><h3>Nombre por confirmar</h3><span>Gráfica</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="mp-accordion" id="acc-salarios">
+          <summary>💰 Salarios promedio por especialidad</summary>
+          <div class="mp-accordion-body">
+            <p>Cifras referenciales para Chile, con contexto para la Región de Antofagasta. Corresponden mayormente al título técnico de nivel superior (2 años, CFT/IP), la continuación natural de cada especialidad tras el 4.º medio, y no al primer empleo recién egresado de la enseñanza media.</p>
+
+            <div class="mp-salary-card">
+              <h4>Mecánica Automotriz</h4>
+              <p class="mp-salary-figure">$926.955 mediana / mes</p>
+              <p>Al primer año de egreso (nivel técnico superior). Empleabilidad: 70% al primer año, 72% al segundo. En Antofagasta, mecánicos ligados a minería alcanzan hasta $1.500.000 líquidos por la demanda del sector.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Refrigeración y Climatización</h4>
+              <p class="mp-salary-figure">$700.000 – $1.200.000 / mes</p>
+              <p>Según experiencia y empleador. Antofagasta, al ser región minera, tiende a pagar sobre el promedio nacional en oficios técnicos afines a mantención industrial.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Dibujo Técnico</h4>
+              <p class="mp-salary-figure">$741.000 / mes</p>
+              <p>Al egreso del nivel técnico superior. Empleabilidad: 66,5% al segundo año.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Administración con mención en Logística</h4>
+              <p class="mp-salary-figure">$906.000 / mes</p>
+              <p>Mediana al primer año de egreso, subiendo a $900.000–$1.000.000 hacia el cuarto año. Empleabilidad: 75,6% al segundo año.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Gráfica</h4>
+              <p class="mp-salary-figure">$500.000 – $800.000 / mes</p>
+              <p>Recién egresado, subiendo hasta $1.227.223 al quinto año. Empleabilidad: 56,2%, la más baja de las cinco especialidades.</p>
+            </div>
+
+            <div class="mp-sources">
+              <p>FUENTES (APA)</p>
+              <ol>
+                <li>iPlaCex. (s.f.). <em>¿Qué hace un Técnico en Mecánica Automotriz y cuánto gana?</em> <a href="https://www.iplacex.cl/blogs/que-hace-tecnico-mecanica-automotriz-cuanto-gana/" target="_blank" rel="noopener noreferrer">iplacex.cl</a></li>
+                <li>SueldosChile. (2026). <em>¿Cuánto gana un Técnico en Refrigeración y Climatización en Chile? Sueldo 2026.</em> <a href="https://sueldoschile.com/carrera/tecnico-en-refrigeracion-y-climatizacion/" target="_blank" rel="noopener noreferrer">sueldoschile.com</a></li>
+                <li>ArielJobCenter. (s.f.). <em>Sueldo Promedio de un Dibujante Arquitectónico y Estructural.</em> <a href="https://arieljobcenter.cl/articulos/dibujante-arquitectonico-y-estructural-sueldo-106/" target="_blank" rel="noopener noreferrer">arieljobcenter.cl</a></li>
+                <li>SueldosChile. (2026). <em>¿Cuánto gana un Técnico en Logística en Chile 2026?</em> <a href="https://sueldoschile.com/carrera/tecnico-en-logistica/" target="_blank" rel="noopener noreferrer">sueldoschile.com</a></li>
+                <li>iPP. (2025). <em>Sueldo de un Técnico en Diseño Gráfico en Chile 2025.</em> <a href="https://ipp.cl/general/cuanto-gana-un-tecnico-en-diseno-grafico-en-chile/" target="_blank" rel="noopener noreferrer">ipp.cl</a></li>
+                <li>RediMin. (s.f.). <em>Trabajos para mecánicos mineros en Antofagasta: revisa vacantes con sueldos de hasta $1.500.000.</em> <a href="https://www.redimin.cl/trabajos-para-mecanicos-mineros-en-antofagasta-revisa-vacantes-con-sueldos-de-hasta-1-500-000" target="_blank" rel="noopener noreferrer">redimin.cl</a></li>
+                <li>Ministerio de Educación de Chile, Subsecretaría de Educación Superior. (s.f.). <em>Empleabilidad e ingresos.</em> <a href="https://educacionsuperior.mineduc.cl/empleabilidad-e-ingresos/" target="_blank" rel="noopener noreferrer">educacionsuperior.mineduc.cl</a></li>
+              </ol>
+            </div>
+          </div>
+        </details>
+
+        <details class="mp-accordion" id="acc-continuidad">
+          <summary>🎓 Continuidad a la Educación Superior</summary>
+          <div class="mp-accordion-body">
+            <div class="mp-stat-callout">
+              <span class="mp-stat-number">41,4%</span>
+              <p>de los egresados de Educación Media Técnico-Profesional accede a educación superior dentro de los 5 años posteriores a egresar de 4.º medio.</p>
+            </div>
+
+            <p>Terminar una especialidad técnica no cierra la puerta a seguir estudiando. Existe una vía de continuidad desde el título técnico (CFT) hacia un título profesional (IP o universidad):</p>
+            <p>Para acceder a la <strong>gratuidad</strong> en esa continuidad, primero debes obtener tu título técnico. Con él, puedes validar al menos 2 semestres ya cursados y financiar el resto de la carrera profesional.</p>
+            <p>En 2025, más del 80% de los CFT e IP del país están acreditados, lo que garantiza estándares mínimos de infraestructura, docencia y empleabilidad. Revisa la acreditación antes de elegir dónde continuar.</p>
+            <p>Las redes formales de articulación entre liceos técnicos y educación superior (como el antiguo programa RAFT) han tenido resultados limitados, así que conviene averiguar directamente con cada CFT o IP si tiene convenios de continuidad con tu especialidad.</p>
+
+            <p><strong>Instituciones líderes en Antofagasta, por especialidad:</strong></p>
+            <div class="mp-note">Cupos, jornada y aranceles cambian cada año. Confirma directamente con la institución antes de postular.</div>
+
+            <div class="mp-salary-card">
+              <h4>Mecánica Automotriz</h4>
+              <p class="mp-salary-figure">INACAP Antofagasta</p>
+              <p>Técnico en Mecánica y Electromovilidad Automotriz, con continuidad directa a Ingeniería en Mecánica y Electromovilidad Automotriz en la misma sede.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Refrigeración y Climatización</h4>
+              <p class="mp-salary-figure">Sin continuidad directa confirmada en Antofagasta</p>
+              <p>Climatización y Refrigeración no aparece en la oferta confirmada de INACAP Antofagasta. Alternativa confirmada en la misma sede: Técnico en Mantenimiento Industrial, con proyección a Ingeniería en Energía.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Dibujo Técnico</h4>
+              <p class="mp-salary-figure">AIEP Antofagasta</p>
+              <p>Técnico en Dibujo de Arquitectura y Obras Civiles, continuidad directa confirmada en la misma sede. También ofrece Construcción Civil e Ingeniería en Construcción. Para llegar más lejos, Arquitectura se dicta en la Universidad Católica del Norte (UCN), también en Antofagasta.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Administración con mención en Logística</h4>
+              <p class="mp-salary-figure">INACAP Antofagasta</p>
+              <p>Técnico en Logística, con continuidad directa a Ingeniería en Logística o Ingeniería en Administración de Empresas en la misma sede.</p>
+            </div>
+
+            <div class="mp-salary-card">
+              <h4>Gráfica</h4>
+              <p class="mp-salary-figure">AIEP Antofagasta</p>
+              <p>Diseño Gráfico, en versión técnica y profesional, se dicta directamente en la sede Antofagasta: continuidad exacta desde la especialidad. Como alternativa adicional, INACAP ofrece Diseño Digital y Web a nivel nacional, aunque no logré confirmar que se dicte en la sede Antofagasta: revisa disponibilidad antes de postular.</p>
+            </div>
+
+            <p>Otras instituciones con sede en Antofagasta para comparar oferta y aranceles: AIEP, Centro de Formación Técnica Santo Tomás, CFT Estatal de la Región de Antofagasta, Universidad de Antofagasta y Universidad Católica del Norte.</p>
+
+            <div class="mp-sources">
+              <p>FUENTES (APA)</p>
+              <ol>
+                <li>Agencia de Calidad de la Educación. (2016). <em>Panorama de la educación media técnico profesional en Chile.</em> <a href="https://archivos.agenciaeducacion.cl/Panorama_Ed_TP_en_Chile.pdf" target="_blank" rel="noopener noreferrer">agenciaeducacion.cl</a></li>
+                <li>Ministerio de Educación de Chile, Subsecretaría de Educación Superior. (s.f.). <em>Gratuidad TP.</em> <a href="https://educacionsuperior.mineduc.cl/gratuidad-3/" target="_blank" rel="noopener noreferrer">educacionsuperior.mineduc.cl</a></li>
+                <li>INACAP. (s.f.). <em>Sede Antofagasta.</em> <a href="https://portal.inacap.cl/sede-antofagasta" target="_blank" rel="noopener noreferrer">portal.inacap.cl</a></li>
+                <li>INACAP. (s.f.). <em>Técnico en Mecánica y Electromovilidad Automotriz.</em> <a href="https://portal.inacap.cl/carreras/area-mecanica/tecnico-en-mecanica-y-electromovilidad-automotriz" target="_blank" rel="noopener noreferrer">portal.inacap.cl</a></li>
+                <li>INACAP. (s.f.). <em>Mantenimiento Industrial.</em> <a href="https://portal.inacap.cl/carreras/area-mecanica/mantenimiento-industrial" target="_blank" rel="noopener noreferrer">portal.inacap.cl</a></li>
+                <li>ChileEstudia. (s.f.). <em>INACAP Antofagasta: Carreras, Aranceles 2026.</em> <a href="https://chilestudia.com/universidades/inacap/antofagasta/" target="_blank" rel="noopener noreferrer">chilestudia.com</a></li>
+                <li>AIEP. (s.f.). <em>Sede Antofagasta.</em> <a href="https://www.aiep.cl/admision/donde-estudiar/antofagasta/" target="_blank" rel="noopener noreferrer">aiep.cl</a></li>
+                <li>Universidad Católica del Norte. (s.f.). <em>Escuela de Arquitectura.</em> <a href="https://www.escueladearquitecturaucn.cl/" target="_blank" rel="noopener noreferrer">escueladearquitecturaucn.cl</a></li>
+                <li>Centro de Formación Técnica Santo Tomás. (s.f.). <em>Sede Antofagasta.</em> <a href="https://www.cftsantotomas.cl/sedes/antofagasta/" target="_blank" rel="noopener noreferrer">cftsantotomas.cl</a></li>
+              </ol>
+            </div>
+          </div>
+        </details>
+
+        <details class="mp-accordion" id="acc-acreditacion">
+          <summary>🏅 Acreditación: años y relevancia</summary>
+          <div class="mp-accordion-body">
+            <p>La acreditación institucional la otorga la Comisión Nacional de Acreditación (CNA-Chile) y certifica que una institución cumple estándares mínimos de calidad. No es un detalle menor: sin ella, sus estudiantes no pueden acceder a gratuidad, CAE ni otros beneficios estatales, y el título tiene menos respaldo. Se entrega por niveles: Básico (3 años), Avanzado (4 a 5 años) y Excelencia (6 a 7 años). A más años, mayor es la confianza que el sistema deposita en esa institución.</p>
+
+            <div class="mp-note">
+              <ul>
+                <li>🏆 Platino = Excelencia máxima (7 años).</li>
+                <li>🥇 Oro = Excelencia (6 años).</li>
+                <li>🥈 Plata = Avanzado con harta vigencia por delante.</li>
+                <li>🥉 Bronce = Avanzado próximo a vencer.</li>
+                <li>Ordenado por años de acreditación institucional, no mide la calidad de una carrera específica: revisa también si tu carrera puntual está acreditada.</li>
+              </ul>
+            </div>
+
+            <ol class="mp-steps">
+              <li class="mp-tier-platino"><span class="mp-medal">🏆</span><div><strong>INACAP (CFT + IP)</strong><p>Excelencia, 7 años. Vigente hasta 2032. Máximo nivel posible en Chile.</p></div></li>
+              <li class="mp-tier-oro"><span class="mp-medal">🥇</span><div><strong>CFT Santo Tomás</strong><p>Excelencia, 6 años. Vigente hasta 2030.</p></div></li>
+              <li class="mp-tier-oro"><span class="mp-medal">🥇</span><div><strong>Universidad Católica del Norte (UCN)</strong><p>6 años. Vigente hasta 2028.</p></div></li>
+              <li class="mp-tier-plata"><span class="mp-medal">🥈</span><div><strong>Universidad Santo Tomás (UST)</strong><p>Avanzado, 5 años. Vigente hasta 2030.</p></div></li>
+              <li class="mp-tier-plata"><span class="mp-medal">🥈</span><div><strong>AIEP</strong><p>Avanzado, 5 años. Vigente hasta 2027.</p></div></li>
+              <li class="mp-tier-plata"><span class="mp-medal">🥈</span><div><strong>Universidad de Antofagasta (UA)</strong><p>Avanzado, 5 años. Vigente hasta 2028.</p></div></li>
+              <li class="mp-tier-bronce"><span class="mp-medal">🥉</span><div><strong>IP Santo Tomás</strong><p>Avanzado, 5 años. Vigente hasta 2026, la más próxima a vencer del grupo.</p></div></li>
+              <li><span class="mp-medal">⚪</span><div><strong>CFT Estatal de la Región de Antofagasta</strong><p>Institución estatal creada en 2020, aún sin acreditación institucional ante la CNA según la información disponible; su equipo de aseguramiento de la calidad se está preparando para el proceso. Verifica el estado actual en cnachile.cl antes de postular.</p></div></li>
+            </ol>
+
+            <div class="mp-sources">
+              <p>FUENTES (APA)</p>
+              <ol>
+                <li>Diario El Centro. (2025, 19 de agosto). <em>CFT Inacap logra acreditación máxima de excelencia por 7 años y reafirma su liderazgo.</em> <a href="https://www.diarioelcentro.cl/2025/08/19/cft-inacap-logra-acreditacion-maxima-de-excelencia-por-7-anos-y-reafirma-su-liderazgo/" target="_blank" rel="noopener noreferrer">diarioelcentro.cl</a></li>
+                <li>AIEP. (s.f.). <em>Acreditación Institucional.</em> <a href="https://www.aiep.cl/admision/acreditacion/" target="_blank" rel="noopener noreferrer">aiep.cl</a></li>
+                <li>Universidad Santo Tomás. (s.f.). <em>Acreditación Institucional.</em> <a href="https://www.ust.cl/aseguramiento-de-la-calidad/acreditacion-institucional/" target="_blank" rel="noopener noreferrer">ust.cl</a></li>
+                <li>Centro de Formación Técnica Santo Tomás. (s.f.). <em>Acreditación Institucional.</em> <a href="https://www.cftsantotomas.cl/aseguramiento-de-la-calidad/acreditacion/" target="_blank" rel="noopener noreferrer">cftsantotomas.cl</a></li>
+                <li>Instituto Profesional Santo Tomás. (s.f.). <em>Nuevos criterios y estándares CNA.</em> <a href="https://www.ipsantotomas.cl/aseguramiento-de-la-calidad/acreditacion-institucional/nuevos-criteros-y-estandares-cna/" target="_blank" rel="noopener noreferrer">ipsantotomas.cl</a></li>
+                <li>Rankia. (s.f.). <em>Listado Actualizado de Universidades Acreditadas en Chile.</em> <a href="https://www.rankia.cl/blog/mejores-universidades-escuelas-negocio-chile/4134315-listado-universidades-acreditadas" target="_blank" rel="noopener noreferrer">rankia.cl</a></li>
+                <li>Comisión Nacional de Acreditación (CNA-Chile). (s.f.). <em>Sitio oficial.</em> <a href="https://www.cnachile.cl" target="_blank" rel="noopener noreferrer">cnachile.cl</a></li>
+                <li>Centro de Formación Estatal Región de Antofagasta. (s.f.). <em>Taller de Acreditación fortalece competencias docentes en el CFTE sede Calama.</em> <a href="https://www.cfta.cl/taller-de-acreditacion-fortalece-competencias-docentes-en-el-cfte-sede-calama/" target="_blank" rel="noopener noreferrer">cfta.cl</a></li>
+              </ol>
+            </div>
+          </div>
+        </details>
+
+        <a class="mp-cta" href="index.html">Conversar con Sami →</a>
+      </div>
+    </main>
+
+    <footer class="mp-footer">
+      <p class="mp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+    </footer>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          rootEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-page-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-page-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const targetId = window.location.hash.slice(1);
+      if (targetId) {
+        const targetAccordion = document.getElementById(targetId);
+        if (targetAccordion && targetAccordion.tagName === "DETAILS") {
+          targetAccordion.open = true;
+          window.setTimeout(() => targetAccordion.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+        }
+      }
+    </script>
+  </body>
+</html>
