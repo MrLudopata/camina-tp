@@ -196,17 +196,34 @@ def test_index_html_redirige_a_la_raiz(client):
     assert r.headers["Location"] == "/"
 
 
-def test_paginas_no_enlazan_index_html(client):
-    for page in ("/", "/especialidades.html", "/orientacion.html", "/quienes-somos.html", "/admin.html"):
-        r = client.get(page)
-        assert r.status_code == 200, page
-        assert 'href="index.html"' not in r.get_data(as_text=True), page
-
-
-def test_paginas_estaticas_responden(client):
-    for page in ("especialidades.html", "orientacion.html", "quienes-somos.html", "admin.html"):
+def test_paginas_limpias_responden(client):
+    for page in ("especialidades", "orientacion", "quienes-somos", "admin"):
         r = client.get("/" + page)
         assert r.status_code == 200, page
+        assert "text/html" in r.headers["Content-Type"], page
+
+
+def test_paginas_html_antiguas_redirigen_a_rutas_limpias(client):
+    expected = {
+        "/especialidades.html": "/especialidades",
+        "/orientacion.html": "/orientacion",
+        "/quienes-somos.html": "/quienes-somos",
+        "/admin.html": "/admin",
+    }
+    for old, new in expected.items():
+        r = client.get(old)
+        assert r.status_code == 301, old
+        assert r.headers["Location"] == new, old
+
+
+def test_paginas_no_enlazan_html_antiguo(client):
+    old_refs = ("index.html", "especialidades.html", "orientacion.html", "quienes-somos.html", "admin.html")
+    for page in ("/", "/especialidades", "/orientacion", "/quienes-somos", "/admin"):
+        r = client.get(page)
+        assert r.status_code == 200, page
+        html = r.get_data(as_text=True)
+        for ref in old_refs:
+            assert ref not in html, (page, ref)
 
 
 def test_chat_mensaje_vacio(client, monkeypatch):

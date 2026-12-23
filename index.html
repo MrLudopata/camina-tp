@@ -816,7 +816,7 @@
           </button>
         </nav>
 
-        <a class="lp-admin-link" href="admin.html">🔒 Admin</a>
+        <a class="lp-admin-link" href="/admin">🔒 Admin</a>
       </div>
     </main>
 
@@ -839,7 +839,7 @@
           <li><strong>Administración con mención en Logística</strong> organización de procesos, recursos y personas.</li>
           <li><strong>Gráfica</strong> comunicación de ideas a través de diseño visual.</li>
         </ul>
-        <a class="lp-modal-link" href="especialidades.html">Ver especialidades completas →</a>
+        <a class="lp-modal-link" href="/especialidades">Ver especialidades completas →</a>
       </div>
     </dialog>
 
@@ -850,7 +850,7 @@
       </div>
       <div class="lp-modal-body">
         <p>Explora tus intereses respondiendo preguntas sobre qué te genera curiosidad, cómo prefieres aprender y qué problemas te motivan a resolver. Sami usa tus respuestas para acercarte a las especialidades que más podrían conectar contigo.</p>
-        <a class="lp-modal-link" href="orientacion.html">Ir a la brújula de orientación →</a>
+        <a class="lp-modal-link" href="/orientacion">Ir a la brújula de orientación →</a>
       </div>
     </dialog>
 
@@ -862,7 +862,7 @@
       <div class="lp-modal-body">
         <p>Camina TP fue creado por Dafne y Robert, estudiantes de 4.º Medio del Liceo Politécnico Los Arenales, para acercar la orientación técnico-profesional a quienes necesitan conocer sus opciones y decidir con información clara.</p>
         <p>Sami, la chinchilla guía del proyecto, acompaña ese proceso sin decidir por el estudiante: la decisión siempre queda en sus manos.</p>
-        <a class="lp-modal-link" href="quienes-somos.html">Conocer el proyecto completo →</a>
+        <a class="lp-modal-link" href="/quienes-somos">Conocer el proyecto completo →</a>
       </div>
     </dialog>
 
@@ -1139,12 +1139,12 @@
           bot: `${specialty.name}: ${specialty.desc} También puedes revisar cuánto se gana, cómo continuar estudiando o agendar una visita a los talleres.`,
           onEnter: () => showSpecialtyImage(key),
           chips: [
-            { label: "Ver especialidad completa", href: `especialidades.html#${key}` },
+            { label: "Ver especialidad completa", href: `/especialidades#${key}` },
             { label: "❤️ Me interesa esta especialidad", next: `interest:${key}` },
             { label: "🎥 Ver videos", next: `videos:${key}` },
             { label: "💰 Ver sueldos", next: `salary:${key}` },
             { label: "🎓 Continuidad de estudios", next: `continuity:${key}` },
-            { label: "📅 Agendar visita", href: "orientacion.html#acc-agenda" },
+            { label: "📅 Agendar visita", href: "/orientacion#acc-agenda" },
             { label: "Ver otras especialidades", next: "list" },
             { label: "Volver al inicio", next: "start" },
           ],
@@ -1157,7 +1157,7 @@
           bot: `¿Confirmas que te interesa ${specialty.name}? 🎉`,
           onEnter: () => showSpecialtyImage(key),
           chips: [
-            { label: "Sí, me interesa 🎉", href: `especialidades.html#interes-${key}` },
+            { label: "Sí, me interesa 🎉", href: `/especialidades#interes-${key}` },
             { label: "No, seguir viendo", next: `spec:${key}` },
           ],
         };

@@ -121,15 +121,38 @@ REGLAS:
 """.strip()
 
 
+LEGACY_HTML_REDIRECTS = {
+    "index.html": "/",
+    "especialidades.html": "/especialidades",
+    "orientacion.html": "/orientacion",
+    "quienes-somos.html": "/quienes-somos",
+    "admin.html": "/admin",
+}
+
+
 @app.get("/")
 def index() -> Any:
     return send_from_directory(BASE_DIR, "index.html")
 
 
-@app.get("/index.html")
-def index_html_redirect() -> Any:
-    # URL canónica sin "index.html" en la barra de direcciones.
-    return redirect("/", code=301)
+@app.get("/especialidades")
+def especialidades_page() -> Any:
+    return send_from_directory(BASE_DIR, "especialidades.html")
+
+
+@app.get("/orientacion")
+def orientacion_page() -> Any:
+    return send_from_directory(BASE_DIR, "orientacion.html")
+
+
+@app.get("/quienes-somos")
+def quienes_somos_page() -> Any:
+    return send_from_directory(BASE_DIR, "quienes-somos.html")
+
+
+@app.get("/admin")
+def admin_page() -> Any:
+    return send_from_directory(BASE_DIR, "admin.html")
 
 
 ALLOWED_STATIC_EXTENSIONS = {
@@ -139,6 +162,9 @@ ALLOWED_STATIC_EXTENSIONS = {
 
 @app.get("/<path:path>")
 def static_files(path: str) -> Any:
+    # URLs .html antiguas redirigen a su ruta limpia (sin ".html").
+    if path in LEGACY_HTML_REDIRECTS:
+        return redirect(LEGACY_HTML_REDIRECTS[path], code=301)
     # El endpoint /api/chat solo acepta POST: un GET devuelve 405 y no cae al
     # servidor de archivos estáticos.
     if path.startswith("api/"):

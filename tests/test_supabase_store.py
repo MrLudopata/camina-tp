@@ -286,7 +286,7 @@ def test_endpoints_flask_con_supabase_simulado(client, monkeypatch, supabase_env
     assert metrics["chat"]["total"] == 12
     assert metrics["chat"]["avg_latency_ms"] == 6084
     assert TEST_KEY not in metrics_res.get_data(as_text=True)
-    assert TEST_KEY not in client.get("/admin.html").get_data(as_text=True)
+    assert TEST_KEY not in client.get("/admin").get_data(as_text=True)
 
 
 def test_chat_no_se_rompe_si_falla_supabase(client, monkeypatch, supabase_env, rpc):
