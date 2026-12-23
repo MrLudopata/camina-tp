@@ -61,8 +61,8 @@ python importar_bateria.py
 - **Sitio en producción:** <https://camina-tp.vercel.app> (proyecto Vercel `mr-ludopata/camina-tp`, framework **Flask** detectado desde `requirements.txt` y `server.py`; `vercel.json` fija la duración y exclusiones del bundle).
 - **Auto-deploy:** cada push a `main` en GitHub reconstruye y publica en Vercel (Production). Las ramas o pull requests distintos de `main` generan Preview deployments.
 - **Variables en Vercel (Production y Preview):** `GEMINI_API_KEY` y `SUPABASE_ANON_KEY` como *Secret*; `SUPABASE_URL` y `GEMINI_MODEL` como *Config*. No se versionan en el repositorio.
-- **Supabase (proyecto `asifxzphtshiryikuxjy`):** el esquema y la carga inicial están versionados en `supabase/migrations/` (`20261222000000_camina_demo_schema.sql` y `20261222000001_seed_battery.sql`, copias idempotentes de `supabase/schema.sql` y `supabase/seed_battery.sql`). Para desplegar cambios de base de datos:
-  - **Automático:** conectar el repositorio en Supabase Dashboard → Integrations → GitHub (repositorio `MrLudopata/camina-tp`, rama `main`, directorio `supabase`). Los cambios en `supabase/migrations/` se aplican al hacer push a producción.
+- **Supabase (proyecto `asifxzphtshiryikuxjy`):** el esquema está versionado en `supabase/migrations/20261223010455_camina_demo_schema.sql` (misma versión que la migración ya aplicada en producción, copia idempotente de `supabase/schema.sql`); la carga inicial de los 12 eventos reales está en `supabase/seed.sql` (semilla para ramas preview; copia de `supabase/seed_battery.sql`). Para desplegar cambios de base de datos:
+  - **Automático:** en Supabase Dashboard → Project Settings → Integrations → GitHub Integration → *Authorize GitHub*, conectar el repositorio `MrLudopata/camina-tp`, rama de producción `main` y **Working directory** `.` (la carpeta `supabase/` está en la raíz). Activar *Deploy to production* (y *Automatic branching* si se desean ramas preview). Los cambios nuevos en `supabase/migrations/` se aplican al hacer push a producción.
   - **Manual:** aplicar el SQL en el SQL Editor, vía MCP (`apply_migration`/`execute_sql`) o ejecutar `python importar_bateria.py`.
 - **Verificación rápida:** `GET /api/health` debe responder `backend: "supabase"` y `mode: "gemini"`; `GET /api/metrics` refleja los datos reales de Supabase.
 
@@ -149,8 +149,10 @@ plataforma_camina_tp/
 ├── supabase_store.py       # Adaptador Supabase (RPC PostgREST)
 ├── supabase/
 │   ├── schema.sql          # Tablas, índices, RLS y funciones RPC (idempotente)
+│   ├── seed.sql            # Semilla para ramas preview de Supabase (12 eventos reales)
 │   ├── seed_battery.sql    # Carga idempotente de los 12 eventos reales de la batería
-│   └── migrations/         # Copias versionadas para Supabase CLI / GitHub integration
+│   └── migrations/
+│       └── 20261223010455_camina_demo_schema.sql  # Migración versionada (= schema.sql)
 ├── importar_bateria.py     # Carga los 12 eventos reales de la batería en Supabase
 ├── requirements.txt
 ├── requirements-dev.txt
