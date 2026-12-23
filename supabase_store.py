@@ -4,7 +4,9 @@
 Ejecuta las funciones RPC ``public.demo_*`` definidas en ``supabase/schema.sql``
 a través de la API REST de Supabase. Las tablas tienen RLS y no se acceden
 directamente: solo se llaman funciones ``security definer`` acotadas a la demo.
-Es el único backend de la aplicación.
+Es el único backend de la aplicación. El rate limit usa además RPC sobre la
+tabla ``rate_limits`` (solo claves seudonimizadas con HMAC, contadores y
+ventana temporal; nunca direcciones IP en claro).
 
 Variables de entorno (solo en el servidor, nunca en el navegador):
 - ``SUPABASE_URL``: https://<proyecto>.supabase.co
@@ -32,6 +34,17 @@ SPECIALTIES: list[tuple[str, str]] = [
     ("grafica", "Gráfica"),
 ]
 SPECIALTY_NAMES = dict(SPECIALTIES)
+
+# Motivos de interés: lista blanca de códigos → texto mostrado en el panel.
+# Nunca se almacena texto libre escrito por el estudiante (evita datos personales).
+REASONS: dict[str, str] = {
+    "": "",
+    "me_gusta": "Me gusta la especialidad",
+    "campo_laboral": "Me interesa su campo laboral",
+    "continuidad": "Me interesan sus estudios superiores",
+    "quiero_saber_mas": "Quiero conocer más",
+    "otra": "Otra razón",
+}
 MAX_REASON = 300
 MAX_LIMIT = 50
 BATTERY_ORIGIN = "bateria_15-12"
@@ -117,14 +130,19 @@ def record_chat_event(source: str, reason: str | None, latency_ms: int, origin: 
 
 
 def create_interest(specialty: str, reason: str = "", origin: str = "demo") -> dict[str, Any] | None:
-    """Registra un interés si la especialidad es una de las cinco del liceo.
+    """Registra un interés si la especialidad y el motivo son válidos.
 
-    Devuelve el registro creado o None si la especialidad no es válida.
+    ``reason`` es un código de la lista blanca ``REASONS`` (o cadena vacía);
+    se guarda su texto predefinido, nunca texto libre. Devuelve el registro
+    creado o None si la especialidad o el motivo no son válidos.
     """
     key = str(specialty or "").strip().lower()
     if key not in SPECIALTY_NAMES:
         return None
-    clean_reason = " ".join(str(reason or "").split())[:MAX_REASON]
+    reason_key = str(reason or "").strip().lower()
+    if reason_key not in REASONS:
+        return None
+    clean_reason = REASONS[reason_key]
     response = _post_rpc(
         "demo_create_interest",
         {"p_specialty": key, "p_reason": clean_reason, "p_origin": origin},
@@ -140,6 +158,37 @@ def list_interests(limit: int = 20) -> list[dict[str, Any]]:
         return []
     items = [_normalize_interest(item) for item in data]
     return [item for item in items if item is not None]
+
+
+def _rate_limit_rpc(function_name: str, key: str, limit: int, window_seconds: int) -> dict[str, Any] | None:
+    """Llama a una RPC de rate limit y devuelve el estado o None si no es válido."""
+    response = _post_rpc(
+        function_name,
+        {
+            "p_key": str(key)[:200],
+            "p_limit": max(1, min(10000, int(limit))),
+            "p_window_seconds": max(1, min(86400, int(window_seconds))),
+        },
+    )
+    data = _json_body(response)
+    if not isinstance(data, dict) or "allowed" not in data:
+        return None
+    return data
+
+
+def hit_rate_limit(key: str, limit: int, window_seconds: int) -> dict[str, Any] | None:
+    """Incrementa el contador de la ventana y devuelve el estado del rate limit."""
+    return _rate_limit_rpc("demo_rate_limit_hit", key, limit, window_seconds)
+
+
+def peek_rate_limit(key: str, limit: int, window_seconds: int) -> dict[str, Any] | None:
+    """Consulta el estado del rate limit sin incrementar el contador."""
+    return _rate_limit_rpc("demo_rate_limit_status", key, limit, window_seconds)
+
+
+def reset_rate_limit(key: str) -> None:
+    """Reinicia el contador de una clave (por ejemplo tras un login exitoso)."""
+    _post_rpc("demo_rate_limit_reset", {"p_key": str(key)[:200]})
 
 
 def get_metrics() -> dict[str, Any]:

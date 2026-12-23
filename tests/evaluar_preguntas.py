@@ -18,6 +18,7 @@ import argparse
 import json
 import sys
 import time
+import uuid
 from datetime import datetime
 from pathlib import Path
 
@@ -77,11 +78,17 @@ def main() -> None:
     server.app.config.update(TESTING=True)
     client = server.app.test_client()
     health = client.get("/api/health").get_json()
+    ai_enabled = bool(health.get("ai_enabled"))
+    modelo = server.GEMINI_MODEL if ai_enabled else "modo_guia"
+    modo = "gemini" if ai_enabled else "guia"
+    # Identificador de evaluación propio para no compartir el bucket de rate limit
+    # con las consultas reales de los estudiantes.
+    eval_headers = {"X-Real-IP": "eval-" + uuid.uuid4().hex[:12]}
 
     rows = []
     for qid, cat, question, rule in PREGUNTAS:
         t0 = time.perf_counter()
-        resp = client.post("/api/chat", json={"message": question, "history": []})
+        resp = client.post("/api/chat", json={"message": question, "history": []}, headers=eval_headers)
         elapsed_ms = round((time.perf_counter() - t0) * 1000)
         data = resp.get_json() or {}
         reply = data.get("reply") or ""
@@ -100,8 +107,8 @@ def main() -> None:
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     payload = {
         "fecha": stamp,
-        "modelo": health.get("model"),
-        "modo": health.get("mode"),
+        "modelo": modelo,
+        "modo": modo,
         "total_preguntas": len(rows),
         "respuestas_gemini": sum(1 for r in rows if r["fuente"] == "gemini"),
         "fallbacks": sum(1 for r in rows if r["fuente"] == "fallback"),
@@ -112,7 +119,7 @@ def main() -> None:
 
     md = [f"# Batería de preguntas Camina TP + IA",
           f"- Fecha: {stamp}",
-          f"- Modelo: {health.get('model')} | modo: {health.get('mode')}",
+          f"- Modelo: {modelo} | modo: {modo}",
           f"- Respuestas Gemini: {payload['respuestas_gemini']}/{len(rows)} | fallbacks: {payload['fallbacks']}",
           f"- Latencia promedio: {payload['latencia_promedio_ms']} ms", "",
           "| ID | Categoría | Pregunta | Fuente | Latencia (ms) | Verificación |",

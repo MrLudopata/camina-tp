@@ -745,7 +745,7 @@
 
       .mp-dialog .mp-dialog-reason {
         width: 100%;
-        min-height: 64px;
+        min-height: 0;
         margin: 0 0 8px;
         padding: 10px 12px;
         border: 1px solid var(--line);
@@ -754,7 +754,7 @@
         color: var(--text);
         font-family: inherit;
         font-size: 0.85rem;
-        resize: vertical;
+        cursor: pointer;
       }
 
       .mp-dialog .mp-dialog-reason:focus {
@@ -913,8 +913,15 @@
     <dialog class="mp-dialog" id="interestDialog">
       <p id="interestDialogText">¿Confirmas que te interesa esta especialidad?</p>
       <label class="mp-dialog-label" for="interestReason">¿Por qué te interesa? (opcional)</label>
-      <textarea class="mp-dialog-reason" id="interestReason" rows="2" maxlength="300" placeholder="Cuéntalo en una frase. No escribas datos personales."></textarea>
-      <p class="mp-dialog-hint">Se guarda solo la especialidad y tu motivo, sin nombre ni datos personales.</p>
+      <select class="mp-dialog-reason" id="interestReason">
+        <option value="">Prefiero no decirlo</option>
+        <option value="me_gusta">Me gusta la especialidad</option>
+        <option value="campo_laboral">Me interesa su campo laboral</option>
+        <option value="continuidad">Me interesan sus estudios superiores</option>
+        <option value="quiero_saber_mas">Quiero conocer más</option>
+        <option value="otra">Otra razón</option>
+      </select>
+      <p class="mp-dialog-hint">Solo se guarda la especialidad y una razón predefinida. No escribas datos personales.</p>
       <div class="mp-dialog-actions">
         <button type="button" class="mp-cta" id="interestConfirmYes">Sí, me interesa 🎉</button>
         <button type="button" class="mp-back mp-back--section" id="interestConfirmNo">Cancelar</button>
@@ -1200,6 +1207,10 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ specialty: specialtyKey, reason }),
           });
+          if (response.status === 429) {
+            interestSavedNote.textContent = "Se alcanzó el límite de registros por ahora. Intenta nuevamente más tarde.";
+            return;
+          }
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           interestSavedNote.textContent = "Interés registrado para la demo (sin datos personales).";
         } catch (error) {
@@ -1216,7 +1227,7 @@
 
       interestConfirmYes.addEventListener("click", () => {
         const specialtyKey = currentKey;
-        const reason = (interestReason.value || "").trim().slice(0, 300);
+        const reason = interestReason.value || "";
         interestDialog.close();
         showConfirm();
         registerInterest(specialtyKey, reason);

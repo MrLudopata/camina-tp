@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Camina TP | Admin</title>
+    <title>Camina TP | Panel de administración</title>
     <meta name="description" content="Panel de administración de Camina TP con estadísticas de uso." />
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -144,125 +145,6 @@
 
       .mp-back:active {
         transform: translateX(-1px) scale(0.96);
-      }
-
-      /* PIN screen */
-      .mp-pin-screen {
-        text-align: center;
-        padding-top: 20px;
-      }
-
-      .mp-pin-lock {
-        width: 64px;
-        height: 64px;
-        margin: 0 auto 16px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--green-soft);
-        color: var(--green);
-        font-size: 1.8rem;
-      }
-
-      .mp-pin-screen h1 {
-        margin: 0 0 8px;
-        font-size: 1.4rem;
-      }
-
-      .mp-pin-screen p {
-        margin: 0 0 24px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .mp-pin-dots {
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        margin-bottom: 28px;
-      }
-
-      .mp-pin-dots.mp-pin-error {
-        animation: pinShake 420ms ease;
-      }
-
-      @keyframes pinShake {
-        0%,
-        100% {
-          transform: translateX(0);
-        }
-
-        20%,
-        60% {
-          transform: translateX(-8px);
-        }
-
-        40%,
-        80% {
-          transform: translateX(8px);
-        }
-      }
-
-      .mp-pin-dot {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        border: 2px solid var(--line);
-        transition: background 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-
-      .mp-pin-dot.filled {
-        background: var(--green);
-        border-color: var(--green);
-        transform: scale(1.15);
-      }
-
-      .mp-pin-error-text {
-        min-height: 20px;
-        margin: -16px 0 16px;
-        color: #ff8a8a;
-        font-size: 0.82rem;
-        font-weight: 700;
-      }
-
-      .mp-keypad {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        max-width: 280px;
-        margin: 0 auto;
-      }
-
-      .mp-key {
-        padding: 18px 0;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--panel);
-        color: var(--text);
-        font-size: 1.2rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, background 150ms ease;
-      }
-
-      .mp-key:hover {
-        border-color: var(--green);
-        background: var(--green-soft);
-      }
-
-      .mp-key:active {
-        transform: scale(0.92);
-      }
-
-      .mp-key--ghost {
-        border: 0;
-        background: transparent;
-        cursor: default;
-      }
-
-      .mp-key--ghost:hover {
-        border: 0;
-        background: transparent;
       }
 
       /* Dashboard */
@@ -569,6 +451,12 @@
         width: 100%;
       }
 
+      .mp-dash-actions .mp-back:disabled {
+        opacity: 0.65;
+        cursor: default;
+        transform: none;
+      }
+
       .mp-dash-note code {
         font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
         font-size: 0.78rem;
@@ -598,45 +486,14 @@
       <div class="mp-box">
         <a class="mp-back" href="/">← Volver al chat</a>
 
-        <div id="pinScreen" class="mp-pin-screen">
-          <div class="mp-pin-lock">🔒</div>
-          <h1>Panel de Administración</h1>
-          <p>Ingresa el PIN de 4 dígitos para continuar.</p>
-
-          <div class="mp-pin-dots" id="pinDots">
-            <span class="mp-pin-dot"></span>
-            <span class="mp-pin-dot"></span>
-            <span class="mp-pin-dot"></span>
-            <span class="mp-pin-dot"></span>
-          </div>
-
-          <p class="mp-pin-error-text" id="pinError"></p>
-
-          <div class="mp-keypad" id="keypad">
-            <button type="button" class="mp-key" data-digit="1">1</button>
-            <button type="button" class="mp-key" data-digit="2">2</button>
-            <button type="button" class="mp-key" data-digit="3">3</button>
-            <button type="button" class="mp-key" data-digit="4">4</button>
-            <button type="button" class="mp-key" data-digit="5">5</button>
-            <button type="button" class="mp-key" data-digit="6">6</button>
-            <button type="button" class="mp-key" data-digit="7">7</button>
-            <button type="button" class="mp-key" data-digit="8">8</button>
-            <button type="button" class="mp-key" data-digit="9">9</button>
-            <span class="mp-key mp-key--ghost" aria-hidden="true"></span>
-            <button type="button" class="mp-key" data-digit="0">0</button>
-            <button type="button" class="mp-key" id="pinBackspace" aria-label="Borrar">⌫</button>
-          </div>
-        </div>
-
-        <div id="dashboard" hidden>
+        <div id="dashboard">
           <div class="mp-dash-header">
             <h1>Panel de Administración</h1>
             <p>Datos reales del prototipo · sesiones de prueba sin datos personales</p>
           </div>
 
           <div class="mp-dash-note" id="backendNote">
-            Este panel lee la base de la demo: intereses declarados en el sitio y resultados de las consultas al chat.
-            No guarda nombres, RUT, mensajes ni direcciones IP.
+            Este panel lee la base en <strong>Supabase (PostgreSQL)</strong> a través del servidor Flask: intereses declarados en el sitio y resultados de las consultas al chat. No guarda nombres, RUT, mensajes ni direcciones IP; solo contadores técnicos temporales con identificadores seudonimizados (hash no reversible) para limitar abusos.
           </div>
 
           <div class="mp-dash-toolbar">
@@ -747,70 +604,6 @@
         }
       });
 
-      const CORRECT_PIN = "1234";
-      let enteredPin = "";
-
-      const pinScreen = document.getElementById("pinScreen");
-      const dashboard = document.getElementById("dashboard");
-      const pinDots = document.getElementById("pinDots");
-      const pinError = document.getElementById("pinError");
-      const keypad = document.getElementById("keypad");
-      const pinBackspace = document.getElementById("pinBackspace");
-
-      function renderPinDots() {
-        [...pinDots.children].forEach((dot, index) => {
-          dot.classList.toggle("filled", index < enteredPin.length);
-        });
-      }
-
-      function resetPin() {
-        enteredPin = "";
-        renderPinDots();
-      }
-
-      function checkPin() {
-        if (enteredPin === CORRECT_PIN) {
-          pinError.textContent = "";
-          showDashboard();
-        } else {
-          pinError.textContent = "PIN incorrecto. Inténtalo de nuevo.";
-          pinDots.classList.add("mp-pin-error");
-          window.setTimeout(() => {
-            pinDots.classList.remove("mp-pin-error");
-            resetPin();
-          }, 420);
-        }
-      }
-
-      keypad.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-digit]");
-        if (!button || enteredPin.length >= 4) return;
-        enteredPin += button.dataset.digit;
-        renderPinDots();
-        if (enteredPin.length === 4) {
-          window.setTimeout(checkPin, 150);
-        }
-      });
-
-      pinBackspace.addEventListener("click", () => {
-        enteredPin = enteredPin.slice(0, -1);
-        pinError.textContent = "";
-        renderPinDots();
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (dashboard.hidden === false) return;
-        if (/^[0-9]$/.test(event.key) && enteredPin.length < 4) {
-          enteredPin += event.key;
-          renderPinDots();
-          if (enteredPin.length === 4) window.setTimeout(checkPin, 150);
-        } else if (event.key === "Backspace") {
-          enteredPin = enteredPin.slice(0, -1);
-          pinError.textContent = "";
-          renderPinDots();
-        }
-      });
-
       const fmt = new Intl.NumberFormat("es-CL");
 
       const els = {
@@ -903,7 +696,7 @@
 
       function renderBackendNote() {
         els.backendNote.innerHTML =
-          "Este panel lee la base en <strong>Supabase (PostgreSQL)</strong> a través del servidor Flask: intereses declarados en el sitio y resultados de las consultas al chat. No guarda nombres, RUT, mensajes ni direcciones IP.";
+          "Este panel lee la base en <strong>Supabase (PostgreSQL)</strong> a través del servidor Flask: intereses declarados en el sitio y resultados de las consultas al chat. No guarda nombres, RUT, mensajes ni direcciones IP; solo contadores técnicos temporales con identificadores seudonimizados (hash no reversible) para limitar abusos.";
       }
 
       function renderDashboard(metrics, listing) {
@@ -970,9 +763,13 @@
         els.status.textContent = "Cargando datos…";
         try {
           const [metricsRes, interestsRes] = await Promise.all([
-            fetch("/api/metrics", { cache: "no-store" }),
-            fetch("/api/interests?limit=12", { cache: "no-store" }),
+            fetch("/api/metrics", { cache: "no-store", credentials: "same-origin" }),
+            fetch("/api/interests?limit=12", { cache: "no-store", credentials: "same-origin" }),
           ]);
+          if (metricsRes.status === 401 || interestsRes.status === 401) {
+            window.location.assign("/admin/login");
+            return;
+          }
           if (!metricsRes.ok || !interestsRes.ok) throw new Error("HTTP");
           const metrics = await metricsRes.json();
           const listing = await interestsRes.json();
@@ -980,29 +777,27 @@
           els.status.textContent = `Actualizado: ${formatDate(metrics.generated_at)}`;
         } catch (error) {
           els.status.classList.add("mp-status-error");
-          els.status.textContent = "No se pudieron cargar los datos. Verifica que el servidor Flask esté activo (python server.py).";
+          els.status.textContent = "No se pudieron cargar los datos. Intenta actualizar en unos segundos.";
         }
-      }
-
-      function showDashboard() {
-        pinScreen.hidden = true;
-        dashboard.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        loadDashboard();
       }
 
       document.getElementById("refreshMetrics").addEventListener("click", loadDashboard);
 
-      document.getElementById("logoutBtn").addEventListener("click", () => {
-        dashboard.hidden = true;
-        pinScreen.hidden = false;
-        resetPin();
-        pinError.textContent = "";
+      const logoutBtn = document.getElementById("logoutBtn");
+      logoutBtn.addEventListener("click", async () => {
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = "Cerrando sesión…";
+        try {
+          await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+        } catch (error) {
+          /* Sin red: igualmente redirigimos al login */
+        } finally {
+          window.location.assign("/admin/login");
+        }
       });
 
-      window.setInterval(() => {
-        if (!dashboard.hidden) loadDashboard();
-      }, 15000);
-        </script>
+      loadDashboard();
+      window.setInterval(loadDashboard, 15000);
+    </script>
   </body>
 </html>

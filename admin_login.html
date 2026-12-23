@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Camina TP | Acceso administración</title>
+    <meta name="description" content="Acceso al panel de administración de Camina TP." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #061f13;
+        --panel: #0a2b1a;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent-line: rgba(46, 227, 137, 0.4);
+        --text: #eafcf3;
+        --muted: #a7c9b6;
+        --green: #2be389;
+        --green-soft: rgba(43, 227, 137, 0.14);
+        --on-green: #042414;
+        --danger: #ff8a8a;
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f2f8f4;
+        --panel: #ffffff;
+        --line: rgba(6, 31, 19, 0.12);
+        --accent-line: rgba(13, 140, 75, 0.4);
+        --text: #0b2115;
+        --muted: #4d6e5c;
+        --green: #0d8c4b;
+        --green-soft: rgba(13, 140, 75, 0.12);
+        --on-green: #ffffff;
+        --danger: #b42318;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .mp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 26px clamp(20px, 5vw, 64px) 0;
+      }
+
+      .mp-brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .mp-theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition: background 150ms ease, border-color 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-theme-toggle:hover,
+      .mp-theme-toggle:focus-visible {
+        border-color: var(--green);
+        background: var(--green-soft);
+        transform: rotate(-14deg) scale(1.08);
+      }
+
+      .mp-theme-toggle:active {
+        transform: scale(0.88);
+      }
+
+      .mp-main {
+        display: flex;
+        justify-content: center;
+        padding: 20px clamp(20px, 5vw, 64px) 64px;
+      }
+
+      .mp-box {
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .mp-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid var(--accent-line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-back:hover {
+        background: var(--green-soft);
+        transform: translateX(-3px);
+      }
+
+      .mp-back:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      .mp-login-card {
+        padding: 28px 22px 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        text-align: center;
+      }
+
+      .mp-pin-lock {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 1.8rem;
+      }
+
+      .mp-login-card h1 {
+        margin: 0 0 8px;
+        font-size: 1.4rem;
+      }
+
+      .mp-login-subtitle {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mp-login-form {
+        text-align: left;
+      }
+
+      .mp-login-form label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .mp-login-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.95rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .mp-login-input::placeholder {
+        color: var(--muted);
+        opacity: 0.75;
+      }
+
+      .mp-login-input:focus {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+        border-color: var(--green);
+      }
+
+      .mp-login-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 16px;
+        padding: 12px 20px;
+        border: 1px solid var(--green);
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--on-green);
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .mp-login-submit:hover:not(:disabled) {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .mp-login-submit:active:not(:disabled) {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .mp-login-submit:disabled {
+        opacity: 0.65;
+        cursor: default;
+      }
+
+      .mp-pin-error-text {
+        min-height: 20px;
+        margin: 14px 0 0;
+        color: var(--danger);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .mp-footer {
+        padding: 24px clamp(20px, 5vw, 64px) 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .mp-footer-brand {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mp-header">
+      <a class="mp-brand" href="/">Camina TP</a>
+      <button type="button" id="themeToggle" class="mp-theme-toggle" aria-label="Cambiar a modo claro">🌙</button>
+    </header>
+
+    <main class="mp-main">
+      <div class="mp-box">
+        <a class="mp-back" href="/">← Volver al chat</a>
+
+        <section class="mp-login-card" aria-labelledby="loginTitle">
+          <div class="mp-pin-lock" aria-hidden="true">🔒</div>
+          <h1 id="loginTitle">Panel de Administración</h1>
+          <p class="mp-login-subtitle">Ingresa la clave de administración para continuar.</p>
+
+          <form id="loginForm" class="mp-login-form" novalidate>
+            <label for="adminPin">Clave de administración</label>
+            <input
+              type="password"
+              id="adminPin"
+              name="pin"
+              class="mp-login-input"
+              autocomplete="current-password"
+              required
+              maxlength="128"
+              placeholder="Clave de administración"
+              aria-describedby="loginError"
+            />
+            <button type="submit" id="loginSubmit" class="mp-login-submit">Ingresar al panel</button>
+            <p class="mp-pin-error-text" id="loginError" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="mp-footer">
+      <p class="mp-footer-brand">Camina TP</p>
+      <p>Creado por estudiantes del Liceo Politécnico Los Arenales</p>
+    </footer>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          rootEl.setAttribute("data-theme", "light");
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
+        }
+      }
+
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("camina-tp-page-theme");
+      } catch (error) {
+        storedTheme = null;
+      }
+      applyTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+          window.localStorage.setItem("camina-tp-page-theme", nextTheme);
+        } catch (error) {
+          /* localStorage no disponible, el tema no persiste entre visitas */
+        }
+      });
+
+      const loginForm = document.getElementById("loginForm");
+      const pinInput = document.getElementById("adminPin");
+      const loginSubmit = document.getElementById("loginSubmit");
+      const loginError = document.getElementById("loginError");
+
+      function setLoginError(message) {
+        loginError.textContent = message;
+      }
+
+      function formatRetryAfter(value) {
+        const seconds = Number(value);
+        if (!Number.isFinite(seconds) || seconds <= 0) return "unos minutos";
+        const rounded = Math.ceil(seconds);
+        if (rounded >= 60) {
+          const minutes = Math.ceil(rounded / 60);
+          return minutes === 1 ? "1 minuto" : `${minutes} minutos`;
+        }
+        return rounded === 1 ? "1 segundo" : `${rounded} segundos`;
+      }
+
+      pinInput.focus();
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const pin = pinInput.value;
+        if (!pin) {
+          setLoginError("Ingresa la clave de administración.");
+          pinInput.focus();
+          return;
+        }
+
+        setLoginError("");
+        loginSubmit.disabled = true;
+        loginSubmit.textContent = "Ingresando…";
+
+        try {
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ pin }),
+          });
+
+          if (res.ok) {
+            window.location.assign("/admin");
+            return;
+          }
+
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (parseError) {
+            data = null;
+          }
+
+          if (res.status === 401) {
+            setLoginError("Clave incorrecta. Inténtalo de nuevo.");
+            pinInput.value = "";
+            pinInput.focus();
+          } else if (res.status === 429) {
+            const retryAfter = data && typeof data.retry_after !== "undefined" ? data.retry_after : undefined;
+            setLoginError(
+              `Demasiados intentos fallidos. Espera ${formatRetryAfter(retryAfter)} antes de volver a intentarlo.`
+            );
+            pinInput.value = "";
+            pinInput.focus();
+          } else if (res.status === 503) {
+            setLoginError("El panel no está configurado en el servidor (faltan variables de entorno de administración).");
+          } else {
+            setLoginError("No se pudo iniciar sesión. Inténtalo nuevamente.");
+          }
+        } catch (error) {
+          setLoginError("No se pudo conectar con el servidor.");
+        }
+
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = "Ingresar al panel";
+      });
+    </script>
+  </body>
+</html>

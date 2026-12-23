@@ -70,6 +70,22 @@ def client():
         yield c
 
 
+@pytest.fixture(autouse=True)
+def admin_creds(monkeypatch):
+    """Credenciales de admin de prueba y rate limit local limpio en cada prueba."""
+    monkeypatch.setattr(server, "ADMIN_PIN", "clave-admin-de-prueba")
+    monkeypatch.setattr(server, "ADMIN_SESSION_SECRET", "secreto-de-prueba-para-firmar-cookie")
+    with server._local_rate_lock:
+        server._local_rate_state.clear()
+    yield
+    with server._local_rate_lock:
+        server._local_rate_state.clear()
+
+
+def login_admin(client, pin="clave-admin-de-prueba"):
+    return client.post("/api/admin/login", json={"pin": pin})
+
+
 # --- Adaptador supabase_store -------------------------------------------------
 
 def test_is_configured_lee_entorno(monkeypatch, supabase_env):
@@ -83,16 +99,16 @@ def test_create_interest_llama_rpc_y_normaliza(supabase_env, rpc):
         "id": 7,
         "specialty": "dibujo",
         "specialty_name": "Dibujo Técnico",
-        "reason": "Me gusta diseñar planos",
+        "reason": "Me gusta la especialidad",
         "origin": "demo",
         "created_at": "2026-12-22T21:00:00Z",
     })
-    result = supabase_store.create_interest("  Dibujo ", "  Me gusta \n diseñar   planos  ")
+    result = supabase_store.create_interest("  Dibujo ", "  ME_GUSTA  ")
     assert result == {
         "id": 7,
         "specialty": "dibujo",
         "specialty_name": "Dibujo Técnico",
-        "reason": "Me gusta diseñar planos",
+        "reason": "Me gusta la especialidad",
         "origin": "demo",
         "created_at": "2026-12-22T21:00:00Z",
     }
@@ -104,28 +120,31 @@ def test_create_interest_llama_rpc_y_normaliza(supabase_env, rpc):
     assert call["timeout"] == supabase_store.TIMEOUT
     assert call["json"] == {
         "p_specialty": "dibujo",
-        "p_reason": "Me gusta diseñar planos",
+        "p_reason": "Me gusta la especialidad",
         "p_origin": "demo",
     }
 
 
+def test_create_interest_sin_motivo_guarda_vacio(supabase_env, rpc):
+    rpc["responses"]["demo_create_interest"] = FakeResponse({
+        "id": 8, "specialty": "grafica", "specialty_name": "Gráfica",
+        "reason": "", "origin": "demo", "created_at": "2026-12-22T21:00:00Z",
+    })
+    result = supabase_store.create_interest("grafica", "")
+    assert result["reason"] == ""
+    assert rpc["calls"][0]["json"]["p_reason"] == ""
+
+
 def test_create_interest_invalida_no_llama_red(supabase_env, rpc):
-    assert supabase_store.create_interest("astronomia", "x") is None
+    assert supabase_store.create_interest("astronomia", "otra") is None
+    assert supabase_store.create_interest("dibujo", "texto libre escrito por el estudiante") is None
+    assert supabase_store.create_interest("dibujo", "me_gusta; drop table") is None
     assert rpc["calls"] == []
 
 
 def test_create_interest_rpc_null_devuelve_none(supabase_env, rpc):
     rpc["responses"]["demo_create_interest"] = FakeResponse(None, text="null")
-    assert supabase_store.create_interest("grafica", "motivo") is None
-
-
-def test_create_interest_recorta_motivo(supabase_env, rpc):
-    rpc["responses"]["demo_create_interest"] = FakeResponse({
-        "id": 1, "specialty": "grafica", "specialty_name": "Gráfica",
-        "reason": "x" * supabase_store.MAX_REASON, "origin": "demo", "created_at": "2026-12-22T21:00:00Z",
-    })
-    supabase_store.create_interest("grafica", "x" * 500)
-    assert len(rpc["calls"][0]["json"]["p_reason"]) == supabase_store.MAX_REASON
+    assert supabase_store.create_interest("grafica", "otra") is None
 
 
 def test_list_interests_limita_y_normaliza(supabase_env, rpc):
@@ -162,6 +181,38 @@ def test_record_chat_event_llama_rpc_y_acepta_204(supabase_env, rpc):
         "p_latency_ms": 0,
         "p_origin": "demo",
     }
+
+
+def test_rate_limit_rpcs_llaman_endpoints_correctos(supabase_env, rpc):
+    rpc["responses"]["demo_rate_limit_hit"] = FakeResponse({
+        "allowed": True, "limit": 20, "remaining": 19, "reset_at": 1700000000, "retry_after": 0,
+    })
+    state = supabase_store.hit_rate_limit("chat:abc", 20, 600)
+    assert state["allowed"] is True
+    assert state["remaining"] == 19
+    call = rpc["calls"][0]
+    assert call["url"] == SUPABASE_URL + "/rest/v1/rpc/demo_rate_limit_hit"
+    assert call["json"] == {"p_key": "chat:abc", "p_limit": 20, "p_window_seconds": 600}
+    assert call["headers"]["apikey"] == TEST_KEY
+
+    rpc["responses"]["demo_rate_limit_status"] = FakeResponse({
+        "allowed": False, "limit": 8, "remaining": 0, "reset_at": 1700000900, "retry_after": 300,
+    })
+    status = supabase_store.peek_rate_limit("login:abc", 8, 900)
+    assert status["allowed"] is False
+    assert rpc["calls"][1]["url"] == SUPABASE_URL + "/rest/v1/rpc/demo_rate_limit_status"
+    assert rpc["calls"][1]["json"] == {"p_key": "login:abc", "p_limit": 8, "p_window_seconds": 900}
+
+    rpc["responses"]["demo_rate_limit_reset"] = FakeResponse(None, status_code=204, text="")
+    supabase_store.reset_rate_limit("login:abc")
+    assert rpc["calls"][2]["url"] == SUPABASE_URL + "/rest/v1/rpc/demo_rate_limit_reset"
+    assert rpc["calls"][2]["json"] == {"p_key": "login:abc"}
+
+
+def test_rate_limit_respuesta_invalida_devuelve_none(supabase_env, rpc):
+    # El doble devuelve {} por defecto: el servidor cae a su limitador local.
+    assert supabase_store.hit_rate_limit("chat:abc", 20, 600) is None
+    assert supabase_store.peek_rate_limit("login:abc", 8, 900) is None
 
 
 def test_get_metrics_devuelve_json_de_la_rpc(supabase_env, rpc):
@@ -238,8 +289,12 @@ def test_endpoints_sin_credenciales_supabase_devuelven_db_error(client, monkeypa
         raise AssertionError("no debió llamar a la red sin credenciales")
 
     monkeypatch.setattr("requests.post", boom)
-    assert client.get("/api/health").status_code == 200
-    r1 = client.post("/api/interests", json={"specialty": "dibujo", "reason": "x"})
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.get_json() == {"ok": True, "ai_enabled": bool(server.GEMINI_API_KEY)}
+    # El login no depende de Supabase (cae al rate limit local si la RPC falla).
+    assert login_admin(client).status_code == 200
+    r1 = client.post("/api/interests", json={"specialty": "dibujo", "reason": "otra"})
     assert r1.status_code == 500 and r1.get_json() == {"ok": False, "error": "db_error"}
     r2 = client.get("/api/interests")
     assert r2.status_code == 500 and r2.get_json() == {"ok": False, "error": "db_error"}
@@ -253,7 +308,7 @@ def test_endpoints_flask_con_supabase_simulado(client, monkeypatch, supabase_env
         "id": 3,
         "specialty": "dibujo",
         "specialty_name": "Dibujo Técnico",
-        "reason": "prueba",
+        "reason": "Me gusta la especialidad",
         "origin": "demo",
         "created_at": "2026-12-22T21:00:00Z",
     })
@@ -272,13 +327,22 @@ def test_endpoints_flask_con_supabase_simulado(client, monkeypatch, supabase_env
         },
     })
 
-    r = client.post("/api/interests", json={"specialty": "dibujo", "reason": " prueba "})
+    r = client.post("/api/interests", json={"specialty": "dibujo", "reason": "me_gusta"})
     assert r.status_code == 201
     assert r.get_json()["interest"]["id"] == 3
     assert TEST_KEY not in r.get_data(as_text=True)
-    assert rpc["calls"][0]["headers"]["apikey"] == TEST_KEY
+    create_calls = [c for c in rpc["calls"] if c["url"].endswith("/rpc/demo_create_interest")]
+    assert len(create_calls) == 1
+    assert create_calls[0]["headers"]["apikey"] == TEST_KEY
+    assert create_calls[0]["json"]["p_reason"] == "Me gusta la especialidad"
 
-    assert client.get("/api/health").get_json()["backend"] == "supabase"
+    # /api/health ya no expone backend; /api/metrics exige sesión de admin.
+    health = client.get("/api/health").get_json()
+    assert health == {"ok": True, "ai_enabled": bool(server.GEMINI_API_KEY)}
+    assert client.get("/api/metrics").status_code == 401
+    assert client.get("/admin").status_code == 302
+
+    assert login_admin(client).status_code == 200
     metrics_res = client.get("/api/metrics")
     metrics = metrics_res.get_json()
     assert metrics["ok"] is True
@@ -286,7 +350,9 @@ def test_endpoints_flask_con_supabase_simulado(client, monkeypatch, supabase_env
     assert metrics["chat"]["total"] == 12
     assert metrics["chat"]["avg_latency_ms"] == 6084
     assert TEST_KEY not in metrics_res.get_data(as_text=True)
-    assert TEST_KEY not in client.get("/admin").get_data(as_text=True)
+    admin_html = client.get("/admin").get_data(as_text=True)
+    assert 'id="dashboard"' in admin_html
+    assert TEST_KEY not in admin_html
 
 
 def test_chat_no_se_rompe_si_falla_supabase(client, monkeypatch, supabase_env, rpc):
