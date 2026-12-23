@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, abort, jsonify, redirect, request, send_from_directory
 
 import supabase_store
 
@@ -124,6 +124,12 @@ REGLAS:
 @app.get("/")
 def index() -> Any:
     return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.get("/index.html")
+def index_html_redirect() -> Any:
+    # URL canónica sin "index.html" en la barra de direcciones.
+    return redirect("/", code=301)
 
 
 ALLOWED_STATIC_EXTENSIONS = {

@@ -190,6 +190,19 @@ def test_index_sirve_camina_tp(client):
     assert "Camina TP" in html or "<html" in html.lower()
 
 
+def test_index_html_redirige_a_la_raiz(client):
+    r = client.get("/index.html")
+    assert r.status_code == 301
+    assert r.headers["Location"] == "/"
+
+
+def test_paginas_no_enlazan_index_html(client):
+    for page in ("/", "/especialidades.html", "/orientacion.html", "/quienes-somos.html", "/admin.html"):
+        r = client.get(page)
+        assert r.status_code == 200, page
+        assert 'href="index.html"' not in r.get_data(as_text=True), page
+
+
 def test_paginas_estaticas_responden(client):
     for page in ("especialidades.html", "orientacion.html", "quienes-somos.html", "admin.html"):
         r = client.get("/" + page)
